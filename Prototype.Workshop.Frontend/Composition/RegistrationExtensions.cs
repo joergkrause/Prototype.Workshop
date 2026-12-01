@@ -7,7 +7,7 @@ public static class RegistrationExtensions
   {
     var hostAssemblies = new[]
     {
-      typeof(Prototype.Workshop.Frontend.Components.Components.Personen.PersonenList).Assembly
+      typeof(Prototype.Workshop.Frontend.Components.Features.Personen.Components.PersonenList).Assembly
     };
     return hostAssemblies;
   }

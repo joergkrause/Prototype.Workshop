@@ -6,12 +6,24 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Compile Remove="Components\**" />
+    <Compile Remove="Stores\**" />
+    <Content Remove="Components\**" />
+    <Content Remove="Stores\**" />
+    <EmbeddedResource Remove="Components\**" />
+    <EmbeddedResource Remove="Stores\**" />
+    <None Remove="Components\**" />
+    <None Remove="Stores\**" />
+  </ItemGroup>
+
 
   <ItemGroup>
     <SupportedPlatform Include="browser" />
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="Fluxor.Blazor.Web" Version="6.11.0" />
     <PackageReference Include="Microsoft.AspNetCore.Components.QuickGrid" Version="10.0.15" />
     <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="10.0.15" />
   </ItemGroup>
@@ -23,7 +35,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Components\Ueberwachung\" />
+    <Folder Include="Features\Ueberwachung\" />
   </ItemGroup>
 
 </Project>

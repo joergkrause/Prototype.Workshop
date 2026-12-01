@@ -1,3 +1,5 @@
+using Fluxor;
+using Fluxor.Blazor.Web.Components;
 using Prototype.Workshop.Backend.Services;
 using Prototype.Workshop.Backend.Services.Interfaces;
 using Prototype.Workshop.Frontend.Components;
@@ -6,7 +8,14 @@ var builder = WebApplication.CreateBuilder(args);
 
 // builder.Services.AddAuthentication();
 
+
 builder.Services.AddScoped<IPersonenService, PersonenService>();
+
+builder.Services
+  .AddFluxor(configure => configure.ScanAssemblies(typeof(Prototype.Workshop.Frontend.Components.Features.Personen.Components.PersonenList).Assembly)
+  .UseRouting()
+  // .AddMiddleware<Fluxor.Blazor.Web.Middlewares.Routing.RoutingMiddleware>()
+  );
 
 // Add services to the container.
 builder.Services.AddRazorComponents()

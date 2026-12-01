@@ -2,9 +2,12 @@
 
 @using Microsoft.AspNetCore.Components.Forms
 @using Prototype.Workshop.Backend.Services.Interfaces
+@using Prototype.Workshop.Frontend.Components.Features.Personen.Stores
+@using Prototype.Workshop.Frontend.Components.Flux
 @using Prototype.Workshop.Frontend.ViewModels.Person
+@using static Prototype.Workshop.Frontend.Components.Features.Personen.Stores.PersonActions
 
-@inject IPersonenService PersonenSrv
+@inherits FluxBaseComponent<PersonState>
 
 <h3>Personen Bearbeiten</h3>
 
@@ -57,21 +60,25 @@
 
 @code {
 
-  private PersonEditViewModel? model;
+  private PersonEditViewModel? model => State.Value.CurrentItem;
 
   [Parameter]
   public int Id { get; set; }
 
-  protected override async Task OnParametersSetAsync()
+  // Variante:
+  protected override void OnParametersSet()
   {
-    model = await PersonenSrv.GetPersonById(Id);
+    if (State.Value.EditId != Id)
+    {
+      Dispatcher.Dispatch(new LoadPersonAction(Id));
+    }
   }
 
   private async Task HandleValidSubmit()
   {
     if (model is not null)
     {
-      await PersonenSrv.UpdatePerson(model);
+      // Dispatcher.Dispatch(UpdatePerson(model));
     }
   }
 

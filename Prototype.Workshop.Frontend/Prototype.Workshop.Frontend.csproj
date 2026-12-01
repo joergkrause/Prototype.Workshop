@@ -18,4 +18,8 @@
     <Folder Include="wwwroot\" />
   </ItemGroup>
 
+  <ItemGroup>
+    <PackageReference Include="Fluxor.Blazor.Web" Version="6.11.0" />
+  </ItemGroup>
+
 </Project>

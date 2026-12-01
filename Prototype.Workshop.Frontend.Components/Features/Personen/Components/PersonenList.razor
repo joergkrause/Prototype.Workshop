@@ -2,17 +2,20 @@
 @using Microsoft.AspNetCore.Components.Forms
 @using Microsoft.AspNetCore.Components.QuickGrid
 @using Microsoft.AspNetCore.Components.Routing
-@using Prototype.Workshop.Backend.Services.Interfaces
+@using Prototype.Workshop.Frontend.Components.Features.Personen.Stores
+@using Prototype.Workshop.Frontend.Components.Flux
 @using Prototype.Workshop.Frontend.Shared.Components
 @using Prototype.Workshop.Frontend.Shared.LbegDatagrid
-@using Prototype.Workshop.Frontend.ViewModels
 @using Prototype.Workshop.Frontend.ViewModels.Person
+@using static Prototype.Workshop.Frontend.Components.Features.Personen.Stores.PersonActions
 
-@inject IPersonenService PersonenSrv
+@inherits FluxBaseComponent<PersonState>
 
 <h3>Personenliste</h3>
 
-<If When="alert" Debugger="@debugger">
+<Loading IsLoading="@State.Value.IsLoading" />
+
+<If When="State.Value.Alert" Debugger="@State.Value.Debugger">
   <True>
     <div class="alert alert-danger">Ein Fehler</div>
   </True>
@@ -21,12 +24,12 @@
   </False>
 </If>
 
-<List Items="@Items.Select(i => i.Nachname)" Context="ctx" >
+<List Items="@State.Value.Items.Select(i => i.Nachname)" Context="ctx" >
   <i>@ctx</i>
 </List>
 
 
-<DataGrid TEntity="PersonListViewModel" Items="@Items" OnLoadData="LoadData">
+<DataGrid TEntity="PersonListViewModel" Items="@State.Value.Items" OnLoadData="@(() => Dispatcher.Dispatch(LoadPersons()))">
   <Columns>
     <PropertyColumn TGridItem="PersonListViewModel" TProp="string" Property="i => i.Vorname">
       <HeaderTemplate>
@@ -39,55 +42,26 @@
     <PropertyColumn TGridItem="PersonListViewModel" TProp="string" Property="i => i.PersonalNummer" />
     <TemplateColumn TGridItem="PersonListViewModel" Context="item">
       @* Variante 1: Komponenten Inline *@
-      <button class="btn btn-secondary btn-sm" @onclick="() => editId = item.Id">Bearbeiten</button>
+      <button class="btn btn-secondary btn-sm" @onclick="() => Dispatcher.Dispatch(LoadPerson(item.Id))">Bearbeiten</button>
       @* Variante 2: Komponente als Page via Routing *@
       <NavLink href="@($"/person/{item.Id}/edit")">Bearbeiten</NavLink>
     </TemplateColumn>
   </Columns>
 </DataGrid>
 
-<If When="editId != 0">
-  <True>
-    <PersonenEdit Id="@editId" />
-  </True>
-</If>
-
-
-
+<PersonenEdit />
 
 @* <InputCheckbox Value="debugger" ValueChanged="@((b) => debugger = b)"></InputCheckbox> *@
 
-<InputCheckbox @bind-Value="debugger"></InputCheckbox>
-
-<button class="btn btn-primary btn-lg" @onclick="ToggleAlert">
-  Test
-</button>
+@* <InputCheckbox Value="State.Value.Debugger" ValueChanged="@((b) => Dispatcher.Dispatch(SetDebugger(b)))"></InputCheckbox> *@
 
 
 @code {
 
-  private int editId = 0;
-  private bool alert = false;
-  private bool debugger = false;
-  private IQueryable<PersonListViewModel> Items;
-
-  private void ToggleAlert()
+  protected override void OnInitialized()
   {
-    alert = !alert;
+    base.OnInitialized();
+    Dispatcher.Dispatch(LoadPersons());    
   }
-
-  protected override async Task OnInitializedAsync()
-  {
-    // await base.OnInitializedAsync();
-    await LoadData();
-  }
-
-  private async Task LoadData()
-  {
-    // Daten laden...
-    var items = await PersonenSrv.GetAllPersonen();
-    Items = items.AsQueryable();
-  }
-
 
 }
