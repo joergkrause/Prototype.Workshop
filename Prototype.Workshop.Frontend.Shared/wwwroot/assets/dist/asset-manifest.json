@@ -1,8 +1,15 @@
 {
   "assets": {
     "main.js": "/_content/Prototype.Workshop.Frontend.Shared/assets/dist/main.js",
+    "maps.css": "/_content/Prototype.Workshop.Frontend.Shared/assets/dist/maps.css",
+    "maps.js": "/_content/Prototype.Workshop.Frontend.Shared/assets/dist/maps.js",
     "styles.css": "/_content/Prototype.Workshop.Frontend.Shared/assets/dist/styles.css",
-    "styles.js": "/_content/Prototype.Workshop.Frontend.Shared/assets/dist/styles.js"
+    "styles.js": "/_content/Prototype.Workshop.Frontend.Shared/assets/dist/styles.js",
+    "images/marker-icon-2x.png": "/_content/Prototype.Workshop.Frontend.Shared/assets/dist/images/marker-icon-2x.png",
+    "images/marker-icon.png": "/_content/Prototype.Workshop.Frontend.Shared/assets/dist/images/marker-icon.png",
+    "images/layers-2x.png": "/_content/Prototype.Workshop.Frontend.Shared/assets/dist/images/layers-2x.png",
+    "images/layers.png": "/_content/Prototype.Workshop.Frontend.Shared/assets/dist/images/layers.png",
+    "images/marker-shadow.png": "/_content/Prototype.Workshop.Frontend.Shared/assets/dist/images/marker-shadow.png"
   },
   "entrypoints": {
     "main": {
@@ -10,6 +17,14 @@
         "/_content/Prototype.Workshop.Frontend.Shared/assets/dist/main.js"
       ],
       "css": []
+    },
+    "maps": {
+      "js": [
+        "/_content/Prototype.Workshop.Frontend.Shared/assets/dist/maps.js"
+      ],
+      "css": [
+        "/_content/Prototype.Workshop.Frontend.Shared/assets/dist/maps.css"
+      ]
     },
     "styles": {
       "js": [

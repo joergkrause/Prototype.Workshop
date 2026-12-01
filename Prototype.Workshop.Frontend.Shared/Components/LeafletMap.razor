@@ -1,0 +1,42 @@
+@using Microsoft.JSInterop
+@inject IJSRuntime JSRuntime
+
+<div id="@MapId" class="@CssClass" style="height:@Height;"></div>
+
+@code {
+  [Parameter]
+  public string MapId { get; set; } = "map";
+
+  [Parameter]
+  public string Height { get; set; } = "420px";
+
+  [Parameter]
+  public string CssClass { get; set; } = "w-100 rounded border";
+
+  [Parameter]
+  public double Latitude { get; set; } = 51.505;
+
+  [Parameter]
+  public double Longitude { get; set; } = -0.09;
+
+  [Parameter]
+  public int Zoom { get; set; } = 13;
+
+  [Parameter]
+  public string PopupText { get; set; } = "Hello Leaflet";
+
+  protected override async Task OnAfterRenderAsync(bool firstRender)
+  {
+    if (!firstRender)
+    {
+      return;
+    }
+
+    await JSRuntime.InvokeVoidAsync("initLeafletMap", MapId, new
+    {
+      center = new[] { Latitude, Longitude },
+      zoom = Zoom,
+      popupText = PopupText
+    });
+  }
+}

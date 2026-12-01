@@ -12,10 +12,9 @@ module.exports = {
     main: [
       './src/main.js'
     ],
-    // maps: [
-    //   './src/maps.js',
-    //   './node_modules/leaflet/dist/leaflet.css'
-    // ],
+    maps: [
+      './src/maps.js'
+    ],
     styles: [
       './src/sass/main.scss'
     ]
