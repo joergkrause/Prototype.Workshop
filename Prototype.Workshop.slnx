@@ -1,0 +1,25 @@
+<Solution>
+  <Configurations>
+    <BuildType Name="Debug" />
+    <BuildType Name="Local" />
+    <BuildType Name="Release" />
+  </Configurations>
+  <Folder Name="/Backend/">
+    <Project Path="Prototype.Workshop.Backend.DomainModels/Prototype.Workshop.Backend.DomainModels.csproj">
+      <BuildType Solution="Local|*" Project="Debug" />
+    </Project>
+    <Project Path="Prototype.Workshop.Backend.Services/Prototype.Workshop.Backend.Services.csproj">
+      <BuildType Solution="Local|*" Project="Debug" />
+    </Project>
+  </Folder>
+  <Folder Name="/Frontend/">
+    <Project Path="Prototype.Workshop.Frontend.Components/Prototype.Workshop.Frontend.Components.csproj">
+      <BuildType Solution="Local|*" Project="Debug" />
+    </Project>
+    <Project Path="Prototype.Workshop.Frontend.Shared/Prototype.Workshop.Frontend.Shared.csproj" />
+    <Project Path="Prototype.Workshop.Frontend.ViewModels/Prototype.Workshop.Frontend.ViewModels.csproj">
+      <BuildType Solution="Local|*" Project="Debug" />
+    </Project>
+    <Project Path="Prototype.Workshop.Frontend/Prototype.Workshop.Frontend.csproj" />
+  </Folder>
+</Solution>

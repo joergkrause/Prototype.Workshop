@@ -1,0 +1,302 @@
+@import "../../node_modules/bootstrap/scss/bootstrap";
+
+/* ========================================
+   LBEG Corporate Design – Vorsorgedatenbank
+   ======================================== */
+
+/* LBEG Brand Colors */
+:root {
+    --lbeg-blue: #003365;
+    --lbeg-blue-mid: #004b8d;
+    --lbeg-blue-light: #e8f0f8;
+    --lbeg-red: #e8000d;
+    --lbeg-white: #ffffff;
+    --lbeg-bg: #f2f2f2;
+    --lbeg-border: #d0d8e4;
+    --lbeg-text: #1c1c1c;
+    --lbeg-muted: #5a6a7a;
+    --lbeg-footer-bg: #1c1c1c;
+    --lbeg-footer-text: #c8d0d8;
+    --lbeg-nav-hover: #004b8d;
+    --lbeg-nav-active: #005fa3;
+}
+
+/* ---- Reset & Base ---- */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--lbeg-bg);
+    font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+    color: var(--lbeg-text);
+    margin: 0;
+    padding: 0;
+}
+
+/* ---- LBEG Header ---- */
+.lbeg-header {
+    background-color: var(--lbeg-white);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.10);
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+}
+
+.lbeg-header-inner {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0.6rem 2rem;
+    max-width: 100%;
+}
+
+.lbeg-logo-link {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.lbeg-logo {
+    height: 52px;
+    width: auto;
+}
+
+.lbeg-header-app-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--lbeg-blue);
+    border-left: 2px solid var(--lbeg-border);
+    padding-left: 1.2rem;
+    margin-left: 0.3rem;
+    letter-spacing: 0.3px;
+}
+
+.lbeg-header-user {
+    margin-left: auto;
+    font-size: 0.875rem;
+    color: var(--lbeg-muted);
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.lbeg-header-accent-line {
+    height: 4px;
+    background: linear-gradient(to right, var(--lbeg-blue) 70%, var(--lbeg-red) 100%);
+}
+
+/* ---- LBEG Navigation ---- */
+.lbeg-nav {
+    background-color: var(--lbeg-blue);
+    width: 100%;
+}
+
+.lbeg-nav-list {
+    display: flex;
+    align-items: stretch;
+    list-style: none;
+    margin: 0;
+    padding: 0 1rem;
+    flex-wrap: wrap;
+}
+
+    .lbeg-nav-list li {
+        display: flex;
+        align-items: stretch;
+    }
+
+.lbeg-nav-link {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem 1.1rem;
+    color: rgba(255,255,255,0.88) !important;
+    text-decoration: none !important;
+    font-size: 0.875rem;
+    font-weight: 500;
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+    .lbeg-nav-link:hover {
+        background-color: var(--lbeg-nav-hover);
+        color: #ffffff !important;
+        border-bottom-color: rgba(255,255,255,0.4);
+    }
+
+    .lbeg-nav-link.active {
+        color: #ffffff !important;
+        font-weight: 600;
+        background-color: var(--lbeg-nav-active);
+        border-bottom: 3px solid var(--lbeg-red);
+    }
+
+/* ---- Main Content ---- */
+.lbeg-main {
+    padding: 2rem 2rem;
+    min-height: calc(100vh - 200px);
+}
+
+/* ---- LBEG Footer ---- */
+.lbeg-footer {
+    background-color: var(--lbeg-footer-bg);
+    color: var(--lbeg-footer-text);
+    margin-top: auto;
+}
+
+.lbeg-footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 2rem;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.lbeg-footer-links {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.lbeg-footer-link {
+    color: var(--lbeg-footer-text);
+    text-decoration: none;
+    font-size: 0.8rem;
+    transition: color 0.15s;
+}
+
+    .lbeg-footer-link:hover {
+        color: #ffffff;
+        text-decoration: underline;
+    }
+
+.lbeg-footer-sep {
+    color: #555;
+    font-size: 0.8rem;
+}
+
+.lbeg-footer-copy {
+    font-size: 0.78rem;
+    color: #888;
+}
+
+/* ---- Bootstrap Overrides for LBEG ---- */
+.btn-primary {
+    background-color: var(--lbeg-blue);
+    border-color: var(--lbeg-blue);
+}
+
+    .btn-primary:hover,
+    .btn-primary:focus {
+        background-color: var(--lbeg-blue-mid);
+        border-color: var(--lbeg-blue-mid);
+    }
+
+.btn-outline-primary {
+    color: var(--lbeg-blue);
+    border-color: var(--lbeg-blue);
+}
+
+    .btn-outline-primary:hover {
+        background-color: var(--lbeg-blue);
+        border-color: var(--lbeg-blue);
+    }
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--lbeg-blue-mid);
+    box-shadow: 0 0 0 0.2rem rgba(0,51,101,0.2);
+}
+
+/* ---- Cards ---- */
+.card {
+    border-radius: 0.5rem;
+    border: 1px solid var(--lbeg-border);
+    box-shadow: 0 1px 4px rgba(0,51,101,0.07);
+}
+
+.card-header {
+    border-radius: 0.5rem 0.5rem 0 0 !important;
+    background-color: var(--lbeg-blue);
+    color: white;
+    font-weight: 600;
+    border-bottom: 3px solid var(--lbeg-red);
+}
+
+/* ---- DevExpress Grid ---- */
+.dxbl-grid {
+    border-radius: 0 0 0.5rem 0.5rem;
+    overflow: hidden;
+}
+
+.grid-row-alt td {
+    background-color: var(--lbeg-blue-light) !important;
+}
+
+/* ---- Buttons ---- */
+.btn {
+    border-radius: 0.3rem;
+}
+
+/* ---- Audit Fields ---- */
+.audit-field {
+    font-size: 0.82rem;
+    color: var(--lbeg-muted);
+}
+
+/* ---- Alerts ---- */
+.alert-danger {
+    border-left: 4px solid var(--lbeg-red);
+}
+
+/* ---- Loading Spinner ---- */
+.spinner-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255,255,255,0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.text-primary {
+    color: var(--lbeg-blue) !important;
+}
+
+/* ---- Page Header ---- */
+.lbeg-page-header {
+    border-left: 4px solid var(--lbeg-red);
+    padding-left: 1rem;
+}
+
+.lbeg-page-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--lbeg-blue);
+    margin-bottom: 0.25rem;
+}
+
+.lbeg-page-subtitle {
+    font-size: 0.95rem;
+    color: var(--lbeg-muted);
+    margin-bottom: 0;
+}
+
+/* ---- Dashboard Cards ---- */
+.lbeg-dashboard-card {
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.lbeg-dashboard-card:hover {
+    box-shadow: 0 4px 16px rgba(0,51,101,0.15) !important;
+    transform: translateY(-2px);
+}
+

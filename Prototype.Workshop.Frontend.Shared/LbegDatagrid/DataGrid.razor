@@ -1,0 +1,31 @@
+@using Microsoft.AspNetCore.Components.QuickGrid
+@typeparam TEntity
+
+<button class="btn btn-primary" @onclick="LoadData">
+  Refresh
+</button>
+
+<QuickGrid Class="lbeg-grid" Items="Items" TGridItem="TEntity">
+  @Columns
+</QuickGrid>
+
+@code {
+
+  [Parameter, EditorRequired]
+  public IQueryable<TEntity> Items { get; set; }
+
+  [Parameter, EditorRequired]
+  public RenderFragment Columns { get; set; }
+
+  [Parameter]
+  public EventCallback OnLoadData { get; set; }
+
+  private async Task LoadData()
+  {
+    if (OnLoadData.HasDelegate)
+    {
+      await OnLoadData.InvokeAsync();
+    }
+  }
+
+}

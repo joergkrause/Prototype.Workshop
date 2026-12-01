@@ -1,0 +1,108 @@
+@inherits LayoutComponentBase
+
+<div class="d-flex flex-column min-vh-100">
+
+  <!-- LBEG Header -->
+  <header class="lbeg-header">
+    <div class="lbeg-header-inner">
+      <a href="Startseite" class="lbeg-logo-link">
+        <img src="images/lbeg-logo.gif" alt="LBEG – Landesamt für Bergbau, Energie und Geologie" class="lbeg-logo" />
+      </a>
+      <div class="lbeg-header-app-title">
+        Vorsorgedatenbank
+      </div>
+      <div class="lbeg-header-user">
+            <i class="bi bi-person-circle me-1"></i>
+            <span>No Name</span>
+      </div>
+    </div>
+    <div class="lbeg-header-accent-line"></div>
+  </header>
+
+  <!-- LBEG Main Navigation -->
+  <nav class="lbeg-nav" aria-label="Hauptnavigation">
+    <ul class="lbeg-nav-list">
+      <li>
+        <NavLink class="lbeg-nav-link" href="Startseite" Match="NavLinkMatch.All">
+          <i class="bi bi-house-door me-1"></i>Startseite
+        </NavLink>
+      </li>
+      <li>
+        <NavLink class="lbeg-nav-link" href="personen">
+          <i class="bi bi-people me-1"></i>Personen
+        </NavLink>
+      </li>
+      <li>
+        <NavLink class="lbeg-nav-link" href="ueberwachung">
+          <i class="bi bi-activity me-1"></i>Überwachung
+        </NavLink>
+      </li>
+      <li>
+        <NavLink class="lbeg-nav-link" href="untersuchungstage">
+          <i class="bi bi-calendar2-check me-1"></i>Untersuchungstage
+        </NavLink>
+      </li>
+      <li>
+        <NavLink class="lbeg-nav-link" href="loeschantraege">
+          <i class="bi bi-table me-1"></i>Löschanträge
+        </NavLink>
+      </li>
+        <li>
+          <NavLink class="lbeg-nav-link" href="zugriffsprotokoll">
+            <i class="bi bi-journal-text me-1"></i>Zugriffsprotokoll
+          </NavLink>
+        </li>
+        <li>
+          <NavLink class="lbeg-nav-link" href="aenderungsprotokoll">
+            <i class="bi bi-clock-history me-1"></i>Änderungsprotokoll
+          </NavLink>
+        </li>
+      <li>
+        <NavLink class="lbeg-nav-link" href="vorsorgeart">
+          <i class="bi bi-shield-check me-1"></i>Vorsorgearten
+        </NavLink>
+      </li>
+      <li>
+        <NavLink class="lbeg-nav-link" href="aerzte">
+          <i class="bi bi-hospital me-1"></i>Ärzte
+        </NavLink>
+      </li>
+      <li>
+        <NavLink class="lbeg-nav-link" href="taetigkeiten">
+          <i class="bi bi-briefcase me-1"></i>Tätigkeiten
+        </NavLink>
+      </li>
+      <li>
+        <NavLink class="lbeg-nav-link" href="untersuchungsgruende">
+          <i class="bi bi-clipboard2-pulse me-1"></i>Untersuchungsgründe
+        </NavLink>
+      </li>
+      <li>
+        <NavLink class="lbeg-nav-link" href="lookups">
+          <i class="bi bi-table me-1"></i>Lookups
+        </NavLink>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="lbeg-main flex-grow-1">
+    @Body
+  </main>
+
+  <!-- LBEG Footer -->
+  <footer class="lbeg-footer">
+    <div class="lbeg-footer-inner">
+      <nav class="lbeg-footer-links" aria-label="Footer-Navigation">
+        <a href="#" class="lbeg-footer-link">Bildrechte</a>
+        <span class="lbeg-footer-sep">|</span>
+        <a href="#" class="lbeg-footer-link">Impressum</a>
+        <span class="lbeg-footer-sep">|</span>
+        <a href="#" class="lbeg-footer-link">Barrierefreiheit</a>
+      </nav>
+      <div class="lbeg-footer-copy">
+        &copy; @DateTime.Now.Year LBEG – Landesamt für Bergbau, Energie und Geologie
+      </div>
+    </div>
+  </footer>
+</div>

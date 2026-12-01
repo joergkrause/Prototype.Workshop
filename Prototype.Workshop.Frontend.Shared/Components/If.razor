@@ -1,0 +1,68 @@
+@implements IDisposable
+
+@if (When)
+{
+  @True
+} 
+else
+{
+  @False
+}
+
+@if (Debugger)
+{
+  <ul>
+    @{
+      var i = 0;
+    }
+    @foreach (var debug in Debug)
+    {
+      <li @key="i++">@debug</li>
+    }
+  </ul>
+}
+
+@code {
+
+  private IList<string> Debug = [];
+
+  [Parameter, EditorRequired]
+  public bool When { get; set; }
+
+  [Parameter]
+  public bool Debugger { get; set; }
+
+  [Parameter]
+  public RenderFragment? True { get; set; }
+
+  [Parameter]
+  public RenderFragment? False { get; set; }
+
+  protected override void OnAfterRender(bool firstRender)
+  {
+    Debug.Add("On AfterRender Before" + (firstRender ? " First" : " Next"));
+    base.OnAfterRender(firstRender);
+    Debug.Add("On AfterRender After" + (firstRender ? " First" : " Next"));
+  }
+
+  protected override void OnInitialized()
+  {
+    Debug.Add("On Initialized Before");
+    base.OnInitialized();
+    Debug.Add("On Initialized After");
+  }
+
+  protected override void OnParametersSet()
+  {
+    Debug.Add("On ParametersSet Before");
+    base.OnParametersSet();
+    Debug.Add("On ParametersSet After");
+  }
+
+  public void Dispose()
+  {
+    Debug.Add("Dispose");
+  }
+
+
+}

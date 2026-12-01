@@ -1,0 +1,23 @@
+{
+  "assets": {
+    "main.js": "/_content/Prototype.Workshop.Frontend.Shared/assets/dist/main.js",
+    "styles.css": "/_content/Prototype.Workshop.Frontend.Shared/assets/dist/styles.css",
+    "styles.js": "/_content/Prototype.Workshop.Frontend.Shared/assets/dist/styles.js"
+  },
+  "entrypoints": {
+    "main": {
+      "js": [
+        "/_content/Prototype.Workshop.Frontend.Shared/assets/dist/main.js"
+      ],
+      "css": []
+    },
+    "styles": {
+      "js": [
+        "/_content/Prototype.Workshop.Frontend.Shared/assets/dist/styles.js"
+      ],
+      "css": [
+        "/_content/Prototype.Workshop.Frontend.Shared/assets/dist/styles.css"
+      ]
+    }
+  }
+}

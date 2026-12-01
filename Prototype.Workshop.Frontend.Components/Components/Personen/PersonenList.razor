@@ -1,0 +1,58 @@
+@using Microsoft.AspNetCore.Components.QuickGrid
+@using Prototype.Workshop.Backend.Services.Interfaces
+@using Prototype.Workshop.Frontend.Shared.Components
+@using Prototype.Workshop.Frontend.Shared.LbegDatagrid
+@using Prototype.Workshop.Frontend.ViewModels
+
+@inject IPersonenService PersonenSrv
+
+<h3>Personenliste</h3>
+
+<If When="alert" Debugger="@debugger">
+  <True>
+    <div class="alert alert-danger">Ein Fehler</div>
+  </True>
+  <False>
+    <div class="alert alert-success">Kein Fehler</div>
+  </False>
+</If>
+
+<DataGrid TEntity="PersonViewModel" Items="@Items" OnLoadData="LoadData">
+  <Columns>
+    <PropertyColumn Property="i => i.Nachname" />
+  </Columns>
+</DataGrid>
+
+<input type="checkbox" @bind-value="debugger" />
+
+<button class="btn btn-primary btn-lg" @onclick="ToggleAlert">
+  Test
+</button>
+
+
+@code {
+
+  private bool alert = false;
+  private bool debugger = false;
+  private IQueryable<PersonViewModel> Items;
+
+  private void ToggleAlert()
+  {
+    alert = !alert;
+  }
+
+  protected override async Task OnInitializedAsync()
+  {
+    // await base.OnInitializedAsync();
+    await LoadData();
+  }
+
+  private async Task LoadData()
+  {
+    // Daten laden...
+    var items = await PersonenSrv.GetAllPersonen();
+    Items = items.AsQueryable();
+  }
+
+
+}
