@@ -1,5 +1,22 @@
-﻿<h3>PersonenDetails</h3>
+@page "/person/search"
+@using Prototype.Workshop.Backend.Services.Interfaces
+@using Prototype.Workshop.Frontend.ViewModels.Person
+
+@inject IPersonenService PersonenSrv
+
+<h3>Personen Details</h3>
 
 @code {
+
+  private IList<PersonListViewModel> model = new List<PersonListViewModel>();
+
+  // /person/search/?query=
+  [SupplyParameterFromQuery(Name = "query")]
+  public string? Query { get; set; }
+
+  protected override async Task OnParametersSetAsync()
+  {
+    model = await PersonenSrv.GetPersonenbyName(Query);
+  }
 
 }

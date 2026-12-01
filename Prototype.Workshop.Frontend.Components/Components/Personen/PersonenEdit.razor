@@ -1,5 +1,78 @@
-﻿<h3>PersonenEdit</h3>
+@page "/person/{Id:int}/edit"
+
+@using Microsoft.AspNetCore.Components.Forms
+@using Prototype.Workshop.Backend.Services.Interfaces
+@using Prototype.Workshop.Frontend.ViewModels.Person
+
+@inject IPersonenService PersonenSrv
+
+<h3>Personen Bearbeiten</h3>
+
+<ErrorBoundary>
+  <ErrorContent>
+    <div class="alert alert-danger">Ein Fehler ist aufgetreten.</div>
+  </ErrorContent>
+  <ChildContent>
+    @if (model == null)
+    {
+      throw new ArgumentOutOfRangeException();
+    }
+    else
+    {
+      <EditForm Model="@model" OnValidSubmit="HandleValidSubmit">
+        <DataAnnotationsValidator />
+        <ValidationSummary />
+
+        <div class="mb-3">
+          <label for="personalNummer">Personalnummer</label>
+          <InputText id="personalNummer" class="form-control" @bind-Value="model.PersonalNummer" />
+          <ValidationMessage For="@(() => model.PersonalNummer)" />
+        </div>
+
+        <div class="mb-3">
+          <label for="vorname">Vorname</label>
+          <InputText id="vorname" class="form-control" @bind-Value="model.Vorname" />
+          <ValidationMessage For="@(() => model.Vorname)" />
+        </div>
+
+        <div class="mb-3">
+          <label for="nachname">Familienname</label>
+          <InputText id="nachname" class="form-control" @bind-Value="model.Nachname" />
+          <ValidationMessage For="@(() => model.Nachname)" />
+        </div>
+
+        <div class="mb-3">
+          <label for="abteilung">Abteilung</label>
+          <InputText id="abteilung" class="form-control" @bind-Value="model.Abteilung" />
+          <ValidationMessage For="@(() => model.Abteilung)" />
+        </div>
+
+        <button type="submit" class="btn btn-primary">Speichern</button>
+      </EditForm>
+    }
+
+  </ChildContent>
+</ErrorBoundary>
+
 
 @code {
+
+  private PersonEditViewModel? model;
+
+  [Parameter]
+  public int Id { get; set; }
+
+  protected override async Task OnParametersSetAsync()
+  {
+    model = await PersonenSrv.GetPersonById(Id);
+  }
+
+  private async Task HandleValidSubmit()
+  {
+    if (model is not null)
+    {
+      await PersonenSrv.UpdatePerson(model);
+    }
+  }
 
 }

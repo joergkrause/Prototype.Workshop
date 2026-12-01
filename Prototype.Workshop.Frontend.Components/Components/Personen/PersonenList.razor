@@ -1,8 +1,12 @@
+@using System.ComponentModel.DataAnnotations
+@using Microsoft.AspNetCore.Components.Forms
 @using Microsoft.AspNetCore.Components.QuickGrid
+@using Microsoft.AspNetCore.Components.Routing
 @using Prototype.Workshop.Backend.Services.Interfaces
 @using Prototype.Workshop.Frontend.Shared.Components
 @using Prototype.Workshop.Frontend.Shared.LbegDatagrid
 @using Prototype.Workshop.Frontend.ViewModels
+@using Prototype.Workshop.Frontend.ViewModels.Person
 
 @inject IPersonenService PersonenSrv
 
@@ -17,13 +21,43 @@
   </False>
 </If>
 
-<DataGrid TEntity="PersonViewModel" Items="@Items" OnLoadData="LoadData">
+<List Items="@Items.Select(i => i.Nachname)" Context="ctx" >
+  <i>@ctx</i>
+</List>
+
+
+<DataGrid TEntity="PersonListViewModel" Items="@Items" OnLoadData="LoadData">
   <Columns>
-    <PropertyColumn TGridItem="PersonViewModel" TProp="string" Property="i => i.Nachname" />
+    <PropertyColumn TGridItem="PersonListViewModel" TProp="string" Property="i => i.Vorname">
+      <HeaderTemplate>
+        <span class="text-danger">
+          @(typeof(PersonListViewModel).GetProperty("Vorname")!.GetCustomAttributes(typeof(DisplayAttribute), true).OfType<DisplayAttribute>().Single().Name)
+        </span>
+      </HeaderTemplate>
+    </PropertyColumn>
+    <PropertyColumn TGridItem="PersonListViewModel" TProp="string" Property="i => i.Nachname" />
+    <PropertyColumn TGridItem="PersonListViewModel" TProp="string" Property="i => i.PersonalNummer" />
+    <TemplateColumn TGridItem="PersonListViewModel" Context="item">
+      @* Variante 1: Komponenten Inline *@
+      <button class="btn btn-secondary btn-sm" @onclick="() => editId = item.Id">Bearbeiten</button>
+      @* Variante 2: Komponente als Page via Routing *@
+      <NavLink href="@($"/person/{item.Id}/edit")">Bearbeiten</NavLink>
+    </TemplateColumn>
   </Columns>
 </DataGrid>
 
-<input type="checkbox" @bind-value="debugger" />
+<If When="editId != 0">
+  <True>
+    <PersonenEdit Id="@editId" />
+  </True>
+</If>
+
+
+
+
+@* <InputCheckbox Value="debugger" ValueChanged="@((b) => debugger = b)"></InputCheckbox> *@
+
+<InputCheckbox @bind-Value="debugger"></InputCheckbox>
 
 <button class="btn btn-primary btn-lg" @onclick="ToggleAlert">
   Test
@@ -32,9 +66,10 @@
 
 @code {
 
+  private int editId = 0;
   private bool alert = false;
   private bool debugger = false;
-  private IQueryable<PersonViewModel> Items;
+  private IQueryable<PersonListViewModel> Items;
 
   private void ToggleAlert()
   {
