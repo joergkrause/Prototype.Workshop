@@ -19,7 +19,7 @@
 
 <DataGrid TEntity="PersonViewModel" Items="@Items" OnLoadData="LoadData">
   <Columns>
-    <PropertyColumn Property="i => i.Nachname" />
+    <PropertyColumn TGridItem="PersonViewModel" TProp="string" Property="i => i.Nachname" />
   </Columns>
 </DataGrid>
 
