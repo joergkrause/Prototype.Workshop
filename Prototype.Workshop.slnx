@@ -11,6 +11,12 @@
     <Project Path="Prototype.Workshop.Backend.Services/Prototype.Workshop.Backend.Services.csproj">
       <BuildType Solution="Local|*" Project="Debug" />
     </Project>
+    <Project Path="Prototype.Workshop.BusinessLogic/Prototype.Workshop.BusinessLogic.csproj" Id="2976ebec-f44a-4468-9bc0-f7705f256f14">
+      <BuildType Solution="Local|*" Project="Debug" />
+    </Project>
+    <Project Path="Prototype.Workshop.Persistence/Prototype.Workshop.Persistence.csproj" Id="a9093f12-9c40-4034-8322-ebfa24f7b41d">
+      <BuildType Solution="Local|*" Project="Debug" />
+    </Project>
   </Folder>
   <Folder Name="/Frontend/">
     <Project Path="Prototype.Workshop.Frontend.Components/Prototype.Workshop.Frontend.Components.csproj">

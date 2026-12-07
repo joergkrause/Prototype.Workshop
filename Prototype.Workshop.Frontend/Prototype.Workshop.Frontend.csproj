@@ -12,6 +12,7 @@
     <ProjectReference Include="..\Prototype.Workshop.Backend.Services\Prototype.Workshop.Backend.Services.csproj" />
     <ProjectReference Include="..\Prototype.Workshop.Frontend.Components\Prototype.Workshop.Frontend.Components.csproj" />
     <ProjectReference Include="..\Prototype.Workshop.Frontend.Shared\Prototype.Workshop.Frontend.Shared.csproj" />
+    <ProjectReference Include="..\Prototype.Workshop.Persistence\Prototype.Workshop.Persistence.csproj" />
   </ItemGroup>
 
   <ItemGroup>
@@ -19,7 +20,11 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Fluxor.Blazor.Web" Version="6.11.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.15">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>    <PackageReference Include="Fluxor.Blazor.Web" Version="6.11.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.15" />
   </ItemGroup>
 
 </Project>

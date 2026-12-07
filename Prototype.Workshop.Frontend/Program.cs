@@ -1,3 +1,5 @@
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.SqlServer;
 using Fluxor;
 using Fluxor.Blazor.Web.Components;
 using Prototype.Workshop.Backend.Services;
@@ -6,8 +8,9 @@ using Prototype.Workshop.Frontend.Components;
 
 var builder = WebApplication.CreateBuilder(args);
 
+//builder.Configuration
 // builder.Services.AddAuthentication();
-
+builder.Services.AddDatabase(builder);
 
 builder.Services.AddScoped<IPersonenService, PersonenService>();
 
