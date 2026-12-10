@@ -6,16 +6,17 @@ using System.ComponentModel.Design;
 
 namespace Prototype.Workshop.BusinessLogic;
 
-public class PersonenDbContextFactory(IDbContextFactory<PersonenDbContext> factory)
-{
-  public PersonenDbContext GetContext()
-  {
-    return factory.CreateDbContext();
-  }
-}
+//Blazor only
+//public class PersonenDbContextFactory(IDbContextFactory<PersonenDbContext> factory)
+//{
+//  public PersonenDbContext GetContext()
+//  {
+//    return factory.CreateDbContext();
+//  }
+//}
 
 
 public abstract class Manager(IServiceProvider serviceContainer)
 {
-  protected PersonenDbContext Context => serviceContainer.GetRequiredService<PersonenDbContextFactory>().GetContext();
+  protected PersonenDbContext Context => serviceContainer.GetRequiredService<PersonenDbContext>();
 }

@@ -3,7 +3,10 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddDatabase(builder);
 builder.Services.AddBusinessServices();
-builder.Services.AddControllers();
+builder.Services.AddControllers(options =>
+{
+  options.ReturnHttpNotAcceptable = true;
+});
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
@@ -13,6 +16,10 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
   app.MapOpenApi();
+  app.UseSwaggerUI(options =>
+  {
+    options.SwaggerEndpoint("/openapi/v1.json", "Workshop API v1");
+  });
 }
 
 app.UseHttpsRedirection();

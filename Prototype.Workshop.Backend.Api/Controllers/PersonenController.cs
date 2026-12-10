@@ -51,6 +51,8 @@ namespace Prototype.Workshop.Backend.Api.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]
+[Produces("application/json")]
+[Consumes("application/json")]
 [ProducesErrorResponseType(typeof(void))]
 [ProducesResponseType(StatusCodes.Status501NotImplemented)]
 public class PersonenController(IPersonenService personenService) : ControllerBase
@@ -149,7 +151,7 @@ public class PersonenController(IPersonenService personenService) : ControllerBa
 
 
   [HttpPost(Name = "Create")]
-  [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(PersonDataDto))]
+  [ProducesResponseType(StatusCodes.Status201Created, Type = typeof(PersonDataDto))]
   [ProducesResponseType(StatusCodes.Status400BadRequest, Type = typeof(string))]
   public async Task<IActionResult> Create(PersonNewDto person)
   {
@@ -160,6 +162,40 @@ public class PersonenController(IPersonenService personenService) : ControllerBa
       return Created($"/{newPerson.Id}", newPerson);
     }
     catch(Exception ex)
+    {
+      return BadRequest(ex.Message);
+    }
+  }
+
+  [HttpPut("{personId}")]
+  [ProducesResponseType(StatusCodes.Status202Accepted, Type = typeof(PersonDataDto))]
+  [ProducesResponseType(StatusCodes.Status400BadRequest, Type = typeof(string))]
+  public async Task<IActionResult> Update([FromRoute] int personId, [FromBody] PersonEditDto person)
+  {
+    try
+    {
+      // base.TryValidateModel(person);
+      var updatedPerson = await personenService.UpdatePerson(person);
+      return Accepted(updatedPerson);
+    }
+    catch (Exception ex)
+    {
+      return BadRequest(ex.Message);
+    }
+  }
+
+  [HttpDelete("{personId}")]
+  [ProducesResponseType(StatusCodes.Status204NoContent, Type = typeof(PersonDataDto))]
+  [ProducesResponseType(StatusCodes.Status400BadRequest, Type = typeof(string))]
+  public async Task<IActionResult> Update([FromRoute] int personId)
+  {
+    try
+    {
+      // base.TryValidateModel(person);
+      await personenService.DeletePerson(personId);
+      return NoContent();
+    }
+    catch (Exception ex)
     {
       return BadRequest(ex.Message);
     }

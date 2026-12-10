@@ -17,9 +17,9 @@ public static class BusinessExtensions
       config.CreateMap<PersonNewDto, Person>();
       config.CreateMap<PersonEditDto, Person>();
       config.CreateMap<Person, PersonListDto>();
-      config.CreateMap<Person?, PersonListDto>();
+      config.CreateMap<Person?, PersonListDto?>();
       config.CreateMap<Person, PersonDataDto>().ReverseMap();
-      config.CreateMap<Person?, PersonDataDto>().ReverseMap();
+      config.CreateMap<Person?, PersonDataDto?>().ReverseMap();
 
     }, typeof(PersonenManager).Assembly);
     services.AddScoped<IPersonenManager, PersonenManager>();

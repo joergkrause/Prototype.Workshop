@@ -59,7 +59,7 @@ public class PersonenService(IServiceProvider services) : ServicesBase(services)
 
   public async Task<PersonDataDto?> GetPersonById(int id)
   {
-    var result = PersonenManager.GetById(id);
+    var result = await PersonenManager.GetById(id);
     if (result == null)
     {
       return null;
