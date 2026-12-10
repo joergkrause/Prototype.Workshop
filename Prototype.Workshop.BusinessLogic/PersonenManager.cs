@@ -7,7 +7,7 @@ using System.Reflection.Metadata.Ecma335;
 
 namespace Prototype.Workshop.BusinessLogic;
 
-public class PersonenManager(IServiceContainer services) : Manager(services)
+public class PersonenManager(IServiceProvider services) : Manager(services), IPersonenManager
 {
 
   public async Task<int> Count()

@@ -15,7 +15,7 @@ public class PersonenDbContextFactory(IDbContextFactory<PersonenDbContext> facto
 }
 
 
-public abstract class Manager(IServiceContainer serviceContainer)
+public abstract class Manager(IServiceProvider serviceContainer)
 {
   protected PersonenDbContext Context => serviceContainer.GetRequiredService<PersonenDbContextFactory>().GetContext();
 }

@@ -12,16 +12,16 @@ using System.Text;
 
 namespace Prototype.Workshop.Backend.Services;
 
-public abstract class ServicesBase(IServiceContainer services)
+public abstract class ServicesBase(IServiceProvider services)
 {
   protected IMapper Mapper => services.GetRequiredService<IMapper>();
 
 }
 
-public class PersonenService(IServiceContainer services) : ServicesBase(services)
+public class PersonenService(IServiceProvider services) : ServicesBase(services), IPersonenService
 {
 
-  private PersonenManager PersonenManager => services.GetRequiredService<PersonenManager>();
+  private IPersonenManager PersonenManager => services.GetRequiredService<IPersonenManager>();
 
   public async Task<int> CountPersonen()
   {
@@ -51,7 +51,10 @@ public class PersonenService(IServiceContainer services) : ServicesBase(services
 
   public async Task<IList<PersonListDto>> GetAllPersonen()
   {
-    throw new NotImplementedException();
+    var result = await PersonenManager.GetAllPersonen();
+    var personen = Mapper.Map<IList<PersonListDto>>(result);
+
+    return personen;
   }
 
   public async Task<PersonDataDto?> GetPersonById(int id)
@@ -65,14 +68,14 @@ public class PersonenService(IServiceContainer services) : ServicesBase(services
     return personDto;
   }
 
-  public async Task<IList<PersonListDto>> GetPersonenbyName(string name)
+  public async Task<IList<PersonDataDto>> GetPersonenbyName(string name)
   {
     var result = await PersonenManager.GetPersonenByName(name);
-    var personenDtos = Mapper.Map<IList<PersonListDto>>(result);
+    var personenDtos = Mapper.Map<IList<PersonDataDto>>(result);
     return personenDtos;
   }
 
-  public Task<PersonEditViewModel> UpdatePerson(PersonEditViewModel person)
+  public Task<PersonDataDto> UpdatePerson(PersonEditDto person)
   {
     throw new NotImplementedException();
   }

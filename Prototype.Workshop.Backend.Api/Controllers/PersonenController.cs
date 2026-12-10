@@ -3,54 +3,57 @@ using Microsoft.AspNetCore.Mvc;
 using Prototype.Workshop.Backend.DomainModels;
 using Prototype.Workshop.Backend.Services.Interfaces;
 using Prototype.Workshop.Backend.TransferModels.Person;
+using Prototype.Workshop.BusinessLogic;
 using Prototype.Workshop.Frontend.ViewModels.Person;
 using System.Formats.Asn1;
 using System.Net;
 
 namespace Prototype.Workshop.Backend.Api.Controllers;
 
-public class IPersonenServiceImpl : IPersonenService
-{
-  public Task<int> CountPersonen()
-  {
-    throw new NotImplementedException();
-  }
+//public partial class PersonenServiceImpl(IPersonenService personenService) : IPersonenService
+//{
+//  public async Task<int> CountPersonen()
+//  {
+//    return await personenService.CountPersonen();
+//  }
 
-  public Task<PersonDataDto> CreatePerson(PersonNewDto person)
-  {
-    throw new NotImplementedException();
-  }
+//  public async Task<PersonDataDto> CreatePerson(PersonNewDto person)
+//  {
+//    return await personenService.CreatePerson();
+//  }
 
-  public Task<bool> DeletePerson(int id)
-  {
-    throw new NotImplementedException();
-  }
+//  public async Task<bool> DeletePerson(int id)
+//  {
+//    return await personenService.DeletePerson(id);
+//  }
 
-  public Task<IList<PersonListDto>> GetAllPersonen()
-  {
-    throw new NotImplementedException();
-  }
+//  public async Task<IList<PersonListDto>> GetAllPersonen()
+//  {
+//    return await personenService.GetAllPersonen();
+//  }
 
-  public Task<PersonDataDto?> GetPersonById(int id)
-  {
-    throw new NotImplementedException();
-  }
+//  public async Task<PersonDataDto?> GetPersonById(int id)
+//  {
+//    return await personenService.GetPersonById(id);
+//  }
 
-  public Task<IList<PersonDataDto>> GetPersonenbyName(string name)
-  {
-    throw new NotImplementedException();
-  }
+//  public async Task<IList<PersonDataDto>> GetPersonenbyName(string name)
+//  {
+//    return await personenService.GetPersonenbyName(name);
+//  }
 
-  public Task<PersonDataDto> UpdatePerson(PersonEditDto person)
-  {
-    throw new NotImplementedException();
-  }
-}
+//  public Task<PersonDataDto> UpdatePerson(PersonEditDto person)
+//  {
+//    return await personenService.UpdatePerson(person);
+//  }
+//}
 
 
 [Route("api/[controller]")]
 [ApiController]
-public class PersonenController(IPersonenServiceImpl personenService) : ControllerBase
+[ProducesErrorResponseType(typeof(void))]
+[ProducesResponseType(StatusCodes.Status501NotImplemented)]
+public class PersonenController(IPersonenService personenService) : ControllerBase
 {
 
   [HttpGet("count", Name = "Count")]
@@ -100,6 +103,44 @@ public class PersonenController(IPersonenServiceImpl personenService) : Controll
       }
       return Ok(person);
     }
+    catch (NotImplementedException)
+    {
+      // Logging...
+      throw;
+    }
+    catch (Exception ex)
+    {
+      return BadRequest(ex.Message);
+    }
+  }
+
+  [HttpPost("querybuilder", Name = "ByQuery")]
+  public async Task<IActionResult> GetByQuery([FromBody()] QueryCommand query)
+  {
+    throw new NotImplementedException();
+  }
+
+  // api/Personen/search?query=abc
+  [HttpGet("search", Name = "ByName")]
+  [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(IList<PersonDataDto>))]
+  [ProducesResponseType(StatusCodes.Status400BadRequest, Type = typeof(string))]
+  [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(void))]
+  public async Task<IActionResult> GetByName([FromQuery(Name = "query")] string query)
+  {
+    try
+    {
+      var personen = await personenService.GetPersonenbyName(query);
+      if (personen is null || personen is IList<PersonDataDto> list && list.Count == 0)
+      {
+        return NotFound();
+      }
+      return Ok(personen);
+    }
+    catch (NotImplementedException)
+    {
+      // Logging...
+      throw;
+    }
     catch (Exception ex)
     {
       return BadRequest(ex.Message);
@@ -124,4 +165,10 @@ public class PersonenController(IPersonenServiceImpl personenService) : Controll
     }
   }
 
+}
+
+public class QueryCommand
+{
+  public string Name { get; set; }
+  public Dictionary<string, string> Parameter { get; set; }
 }
