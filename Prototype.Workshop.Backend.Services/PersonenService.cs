@@ -1,34 +1,47 @@
+using AutoMapper;
+using Microsoft.Extensions.DependencyInjection;
+using Prototype.Workshop.Backend.DomainModels;
 using Prototype.Workshop.Backend.Services.Interfaces;
+using Prototype.Workshop.Backend.TransferModels.Person;
+using Prototype.Workshop.BusinessLogic;
 using Prototype.Workshop.Frontend.ViewModels.Person;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.Design;
 using System.Text;
 
 namespace Prototype.Workshop.Backend.Services;
 
-public class PersonenService : IPersonenService
+public abstract class ServicesBase(IServiceContainer services)
 {
-  // Testdaten : später in eine Datenbank auslagern
-  private readonly List<PersonListViewModel> _personen = new List<PersonListViewModel>
-  {
-    new PersonListViewModel { Id = 1, PersonalNummer = "123", Vorname = "Max", Nachname = "Mustermann", Abteilung = "IT" },
-    new PersonListViewModel { Id = 2, PersonalNummer = "456", Vorname = "Erika", Nachname = "Musterfrau", Abteilung = "HR" },
-    new PersonListViewModel { Id = 3, PersonalNummer = "789", Vorname = "John", Nachname = "Doe", Abteilung = "Finance" }
-  };
+  protected IMapper Mapper => services.GetRequiredService<IMapper>();
 
-  public PersonenService()
-  {
-    
-  }
+}
+
+public class PersonenService(IServiceContainer services) : ServicesBase(services)
+{
+
+  private PersonenManager PersonenManager => services.GetRequiredService<PersonenManager>();
 
   public async Task<int> CountPersonen()
   {
-    return await Task.FromResult(_personen.Count);
+    return await PersonenManager.Count();
   }
 
-  public Task<PersonEditViewModel> CreatePerson(PersonNewViewModel person)
+  public async Task<PersonDataDto> CreatePerson(PersonNewDto personDto)
   {
-    throw new NotImplementedException();
+    var personModel = Mapper.Map<Person>(personDto);
+    var (success, id) = await PersonenManager.AddPerson(personModel);
+    if (success)
+    {
+      var newPerson = await PersonenManager.GetById(id);
+      if (newPerson != null)
+      {
+        var resultModel = Mapper.Map<PersonDataDto>(newPerson);
+        return resultModel;
+      }
+    }
+    throw new InvalidOperationException(); // eigene Exception!
   }
 
   public Task<bool> DeletePerson(int id)
@@ -36,32 +49,27 @@ public class PersonenService : IPersonenService
     throw new NotImplementedException();
   }
 
-  public async Task<IList<PersonListViewModel>> GetAllPersonen()
+  public async Task<IList<PersonListDto>> GetAllPersonen()
   {
-    return await Task.FromResult(_personen);
+    throw new NotImplementedException();
   }
 
-  public async Task<PersonEditViewModel?> GetPersonById(int id)
+  public async Task<PersonDataDto?> GetPersonById(int id)
   {
-    var result = _personen.SingleOrDefault(p => p.Id == id);
+    var result = PersonenManager.GetById(id);
     if (result == null)
     {
       return null;
     }
-    return await Task.FromResult(new PersonEditViewModel
-    {
-      Id = result.Id,
-      Vorname = result.Vorname,
-      Nachname = result.Nachname,
-      PersonalNummer = result.PersonalNummer,
-      Abteilung = result.Abteilung      
-    });
+    var personDto = Mapper.Map<PersonDataDto>(result);
+    return personDto;
   }
 
-  public async Task<IList<PersonListViewModel>> GetPersonenbyName(string name)
+  public async Task<IList<PersonListDto>> GetPersonenbyName(string name)
   {
-    var result = _personen.Where(p => p.Nachname.Contains(name, StringComparison.OrdinalIgnoreCase)).ToList();
-    return await Task.FromResult(result);
+    var result = await PersonenManager.GetPersonenByName(name);
+    var personenDtos = Mapper.Map<IList<PersonListDto>>(result);
+    return personenDtos;
   }
 
   public Task<PersonEditViewModel> UpdatePerson(PersonEditViewModel person)

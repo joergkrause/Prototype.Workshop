@@ -1,0 +1,6 @@
+@Prototype.Workshop.Backend.Api_HostAddress = http://localhost:5297
+
+GET {{Prototype.Workshop.Backend.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

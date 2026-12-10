@@ -7,6 +7,12 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="AutoMapper" Version="17.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Prototype.Workshop.Backend.TransferModels\Prototype.Workshop.Backend.TransferModels.csproj" />
+    <ProjectReference Include="..\Prototype.Workshop.BusinessLogic\Prototype.Workshop.BusinessLogic.csproj" />
     <ProjectReference Include="..\Prototype.Workshop.Frontend.ViewModels\Prototype.Workshop.Frontend.ViewModels.csproj" />
   </ItemGroup>
 

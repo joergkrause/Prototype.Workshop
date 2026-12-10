@@ -5,10 +5,16 @@
     <BuildType Name="Release" />
   </Configurations>
   <Folder Name="/Backend/">
+    <Project Path="Prototype.Workshop.Backend.Api/Prototype.Workshop.Backend.Api.csproj" Id="b718a017-a2f7-4c50-b24f-f88fc4c8274c">
+      <BuildType Solution="Local|*" Project="Debug" />
+    </Project>
     <Project Path="Prototype.Workshop.Backend.DomainModels/Prototype.Workshop.Backend.DomainModels.csproj">
       <BuildType Solution="Local|*" Project="Debug" />
     </Project>
     <Project Path="Prototype.Workshop.Backend.Services/Prototype.Workshop.Backend.Services.csproj">
+      <BuildType Solution="Local|*" Project="Debug" />
+    </Project>
+    <Project Path="Prototype.Workshop.Backend.TransferModels/Prototype.Workshop.Backend.TransferModels.csproj" Id="7f7f3dca-40c6-40c5-a0a6-59f83da75027">
       <BuildType Solution="Local|*" Project="Debug" />
     </Project>
     <Project Path="Prototype.Workshop.BusinessLogic/Prototype.Workshop.BusinessLogic.csproj" Id="2976ebec-f44a-4468-9bc0-f7705f256f14">

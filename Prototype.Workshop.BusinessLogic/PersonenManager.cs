@@ -10,6 +10,12 @@ namespace Prototype.Workshop.BusinessLogic;
 public class PersonenManager(IServiceContainer services) : Manager(services)
 {
 
+  public async Task<int> Count()
+  {
+    using var context = Context;
+
+    return await context.Personen.CountAsync();
+  }
 
   public async Task<IList<Person>> GetAllPersonen(CancellationToken token = default)
   {
@@ -22,7 +28,7 @@ public class PersonenManager(IServiceContainer services) : Manager(services)
     return models;
   }
 
-  public async Task<bool> AddPerson(Person person, CancellationToken token = default)
+  public async Task<(bool, int)> AddPerson(Person person, CancellationToken token = default)
   {
     // Gate
     ArgumentNullException.ThrowIfNull(person, nameof(person));
@@ -35,7 +41,7 @@ public class PersonenManager(IServiceContainer services) : Manager(services)
     try
     {
       var result = await context.SaveChangesAsync(token);
-      return result > 0; //
+      return (result > 0, person.Id); //
     }
     catch (DbUpdateException dbupdateEx)
     {
@@ -45,8 +51,23 @@ public class PersonenManager(IServiceContainer services) : Manager(services)
     catch (Exception)
     {
       // logging
-      return false;
+      return (false, 0);
     }
   }
 
+  public async Task<Person?> GetById(int id)
+  {
+    using var context = Context;
+    var result = await context.Personen.FindAsync(id);
+    return result;
+  }
+
+  public async Task<IList<Person>> GetPersonenByName(string name)
+  {
+    ArgumentNullException.ThrowIfNull(name, nameof(name));
+
+    using var context = Context;
+    var result = await context.Personen.Where(p => p.Nachname.Contains(name, StringComparison.OrdinalIgnoreCase)).ToListAsync();
+    return result;
+  }
 }
