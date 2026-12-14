@@ -6,13 +6,7 @@ using Prototype.Workshop.Frontend.ViewModels.Person;
 
 var builder = WebApplication.CreateBuilder(args);
 
-//builder.Configuration
-// builder.Services.AddAuthentication();
-builder.Services.AddSingleton<IApiClient, ApiClient>(factory =>
-{
-  var httpClient = new HttpClient();
-  return new ApiClient(httpClient);
-});
+builder.Services.AddApiServices();
 
 builder.Services.AddSingleton<IPersonenService, PersonenService>();
 builder.Services.AddAutoMapper(options =>

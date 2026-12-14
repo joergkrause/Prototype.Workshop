@@ -227,10 +227,7 @@
             "required": true,
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)$",
-              "type": [
-                "integer",
-                "string"
-              ],
+              "type": "integer",
               "format": "int32"
             }
           }
@@ -436,6 +433,7 @@
         "tags": [
           "Personen"
         ],
+        "operationId": "Update",
         "parameters": [
           {
             "name": "personId",
@@ -443,10 +441,7 @@
             "required": true,
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)$",
-              "type": [
-                "integer",
-                "string"
-              ],
+              "type": "integer",
               "format": "int32"
             }
           }
@@ -524,6 +519,7 @@
         "tags": [
           "Personen"
         ],
+        "operationId": "Delete",
         "parameters": [
           {
             "name": "personId",
@@ -531,10 +527,7 @@
             "required": true,
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)$",
-              "type": [
-                "integer",
-                "string"
-              ],
+              "type": "integer",
               "format": "int32"
             }
           }

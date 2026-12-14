@@ -17,6 +17,15 @@
     <None Remove="Stores\**" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Content Include="Features\Personen\Stores\IAction.cs" />
+    <Content Include="Features\Personen\Stores\IPersonAction.cs" />
+    <Content Include="Features\Personen\Stores\PersonActions.cs" />
+    <Content Include="Features\Personen\Stores\PersonEffects.cs" />
+    <Content Include="Features\Personen\Stores\PersonReducers.cs" />
+    <Content Include="Features\Personen\Stores\PersonState.cs" />
+  </ItemGroup>
+
 
   <ItemGroup>
     <SupportedPlatform Include="browser" />
@@ -36,7 +45,7 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
-    <PackageReference Include="NSwag.CodeGeneration.CSharp"  Version="13.18.2"/>
+    <PackageReference Include="NSwag.CodeGeneration.CSharp" Version="13.18.2" />
     <PackageReference Include="NSwag.MSBuild" Version="13.18.2">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
@@ -50,6 +59,7 @@
 
   <ItemGroup>
     <Folder Include="Features\Ueberwachung\" />
+    <Folder Include="Generated\" />
   </ItemGroup>
 
   <!--<ItemGroup>

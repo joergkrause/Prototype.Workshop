@@ -1,37 +1,27 @@
 ﻿using AutoMapper;
+using Microsoft.Extensions.DependencyInjection;
 using Prototype.Workshop.Client;
 using Prototype.Workshop.Frontend.ViewModels.Person;
 
 namespace Prototype.Workshop.Frontend.Components.Services;
 
-public interface IPersonenService
+public class PersonenService(IServiceProvider provider) : IPersonenService
 {
-  Task<IList<PersonListViewModel>> GetAllPersonen();
-  Task<IList<PersonViewModel>> GetPersonenbyName(string name);
 
-  Task<PersonEditViewModel?> GetPersonById(int id);
-  Task<PersonViewModel> CreatePerson(PersonNewViewModel person);
+  private readonly IApiClient apiClient = provider.GetRequiredKeyedService<IApiClient>("BackendApi");
+  private readonly IApiClient apiAdminClient = provider.GetRequiredKeyedService<IApiClient>("BackendAdminApi");
+  private readonly IMapper mapper = provider.GetRequiredService<IMapper>();
 
-  Task<PersonViewModel> UpdatePerson(PersonEditViewModel person);
-
-  Task<bool> DeletePerson(int id); // PersonDeleteViewModel => id, ArztDeleteViewModel => id, PatientDeleteViewModel => id, etc.
-
-  Task<int> CountPersonen();
-
-}
-
-public class PersonenService(IApiClient api, IMapper mapper) : IPersonenService
-{
   public async Task<int> CountPersonen()
   {
-    var dto = await api.CountAsync();
+    var dto = await apiClient.CountAsync();
     return dto;
   }
 
   public async Task<PersonViewModel> CreatePerson(PersonNewViewModel person)
   {
     var personDto = mapper.Map<PersonNewDto>(person);
-    var result = await api.CreateAsync(personDto);
+    var result = await apiAdminClient.CreateAsync(personDto);
     var viewModel = mapper.Map<PersonViewModel>(result);
 
     return viewModel;
@@ -39,13 +29,13 @@ public class PersonenService(IApiClient api, IMapper mapper) : IPersonenService
 
   public async Task<bool> DeletePerson(int id)
   {
-    var result = await api.PersonenDELETEAsync(id);
+    var result = await apiAdminClient.DeleteAsync(id);
     return result != null;
   }
 
   public async Task<IList<PersonListViewModel>> GetAllPersonen()
   {
-    var dtos = await api.AllAsync();
+    var dtos = await apiClient.AllAsync();
     var result = mapper.Map<IList<PersonListViewModel>>(dtos);
 
     return result;
@@ -53,7 +43,7 @@ public class PersonenService(IApiClient api, IMapper mapper) : IPersonenService
 
   public async Task<PersonEditViewModel?> GetPersonById(int id)
   {
-    var dto = await api.ByIdAsync(id);
+    var dto = await apiClient.ByIdAsync(id);
     if (dto == null) return null;
 
     var result = mapper.Map<PersonEditViewModel>(dto);
@@ -62,7 +52,7 @@ public class PersonenService(IApiClient api, IMapper mapper) : IPersonenService
 
   public async Task<IList<PersonViewModel>> GetPersonenbyName(string name)
   {
-    var dtos = await api.ByNameAsync(name);
+    var dtos = await apiClient.ByNameAsync(name);
     var result = mapper.Map<IList<PersonViewModel>>(dtos);
 
     return result;
@@ -71,7 +61,7 @@ public class PersonenService(IApiClient api, IMapper mapper) : IPersonenService
   public async Task<PersonViewModel> UpdatePerson(PersonEditViewModel person)
   {
     var dto = mapper.Map<PersonEditDto>(person);
-    var result = await api.PersonenPUTAsync(person.Id, dto);
+    var result = await apiAdminClient.UpdateAsync(person.Id, dto);
 
     var viewmodel = mapper.Map<PersonViewModel>(result);
 
