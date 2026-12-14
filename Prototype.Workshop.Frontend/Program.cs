@@ -1,17 +1,28 @@
-using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.SqlServer;
 using Fluxor;
-using Fluxor.Blazor.Web.Components;
-using Prototype.Workshop.Backend.Services;
-using Prototype.Workshop.Backend.Services.Interfaces;
+using Prototype.Workshop.Client;
 using Prototype.Workshop.Frontend.Components;
+using Prototype.Workshop.Frontend.Components.Services;
+using Prototype.Workshop.Frontend.ViewModels.Person;
 
 var builder = WebApplication.CreateBuilder(args);
 
 //builder.Configuration
 // builder.Services.AddAuthentication();
+builder.Services.AddSingleton<IApiClient, ApiClient>(factory =>
+{
+  var httpClient = new HttpClient();
+  return new ApiClient(httpClient);
+});
 
-builder.Services.AddScoped<IPersonenService, PersonenService>();
+builder.Services.AddSingleton<IPersonenService, PersonenService>();
+builder.Services.AddAutoMapper(options =>
+{
+  options.CreateMap<PersonEditDto, PersonEditViewModel>().ReverseMap();
+  options.CreateMap<PersonNewDto, PersonNewViewModel>().ReverseMap();
+  options.CreateMap<PersonListDto, PersonListViewModel>();
+  // ...
+
+}, typeof(Program).Assembly);
 
 builder.Services
   .AddFluxor(configure => configure.ScanAssemblies(typeof(Prototype.Workshop.Frontend.Components.Features.Personen.Components.PersonenList).Assembly)

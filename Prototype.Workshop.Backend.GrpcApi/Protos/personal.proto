@@ -1,0 +1,76 @@
+syntax = "proto3";
+
+package prototype.workshop.v1;
+
+option csharp_namespace = "Prototype.Workshop.Grpc.V1";
+
+import "google/protobuf/empty.proto";
+
+service PersonenService {
+  rpc Count(google.protobuf.Empty) returns (CountResponse);
+  rpc All(google.protobuf.Empty) returns (PersonListResponse);
+  rpc ById(PersonIdRequest) returns (PersonEditDto);
+  rpc ByQuery(QueryCommand) returns (google.protobuf.Empty);
+  rpc ByName(SearchRequest) returns (PersonDataListResponse);
+  rpc Create(PersonNewDto) returns (PersonDataDto);
+  rpc Update(UpdatePersonRequest) returns (PersonDataDto);
+  rpc Delete(PersonIdRequest) returns (google.protobuf.Empty);
+}
+
+message CountResponse {
+  int32 count = 1;
+}
+
+message PersonIdRequest {
+  int32 person_id = 1;
+}
+
+message SearchRequest {
+  optional string query = 1;
+}
+
+message UpdatePersonRequest {
+  int32 person_id = 1;
+  PersonEditDto person = 2;
+}
+
+message PersonListResponse {
+  repeated PersonListDto persons = 1;
+}
+
+message PersonDataListResponse {
+  repeated PersonDataDto persons = 1;
+}
+
+message PersonListDto {
+  optional int32 id = 1;
+  optional int32 name = 2;
+}
+
+message PersonDataDto {
+  optional int32 id = 1;
+  optional string personal_nummer = 2;
+  optional string vorname = 3;
+  optional string nachname = 4;
+  optional string abteilung = 5;
+}
+
+message PersonEditDto {
+  optional int32 id = 1;
+  optional string personal_nummer = 2;
+  optional string vorname = 3;
+  optional string nachname = 4;
+  optional string abteilung = 5;
+}
+
+message PersonNewDto {
+  optional string personal_nummer = 1;
+  optional string vorname = 2;
+  optional string nachname = 3;
+  optional string abteilung = 4;
+}
+
+message QueryCommand {
+  optional string name = 1;
+  map<string, string> parameter = 2;
+}

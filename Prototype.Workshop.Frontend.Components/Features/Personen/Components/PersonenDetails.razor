@@ -1,8 +1,8 @@
 @page "/person/search"
-@using Prototype.Workshop.Backend.Services.Interfaces
+@using Prototype.Workshop.Frontend.Components.Services
 @using Prototype.Workshop.Frontend.ViewModels.Person
 
-@inject IPersonenService PersonenSrv
+@inject PersonenService PersonenSrv
 
 <h3>Personen Details</h3>
 
@@ -16,7 +16,7 @@
 
   protected override async Task OnParametersSetAsync()
   {
-    model = await PersonenSrv.GetPersonenbyName(Query);
+    //model = await PersonenSrv.GetPersonenbyName(Query);
   }
 
 }

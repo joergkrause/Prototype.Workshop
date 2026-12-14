@@ -27,12 +27,12 @@
   </False>
 </If>
 
-<List Items="@State.Value.Items.Select(i => i.Nachname)" Context="ctx" >
+<List Items="@State.Value.Items.Select(i => i.Name)" Context="ctx" >
   <i>@ctx</i>
 </List>
 
 
-<DataGrid TEntity="PersonListViewModel" Items="@State.Value.Items" OnLoadData="@(() => Dispatcher.Dispatch(LoadPersons()))">
+@* <DataGrid TEntity="PersonListViewModel" Items="@State.Value.Items" OnLoadData="@(() => Dispatcher.Dispatch(LoadPersons()))">
   <Columns>
     <PropertyColumn TGridItem="PersonListViewModel" TProp="string" Property="i => i.Vorname">
       <HeaderTemplate>
@@ -44,13 +44,11 @@
     <PropertyColumn TGridItem="PersonListViewModel" TProp="string" Property="i => i.Nachname" />
     <PropertyColumn TGridItem="PersonListViewModel" TProp="string" Property="i => i.PersonalNummer" />
     <TemplateColumn TGridItem="PersonListViewModel" Context="item">
-      @* Variante 1: Komponenten Inline *@
       <button class="btn btn-secondary btn-sm" @onclick="() => Dispatcher.Dispatch(LoadPerson(item.Id))">Bearbeiten</button>
-      @* Variante 2: Komponente als Page via Routing *@
       <NavLink href="@($"/person/{item.Id}/edit")">Bearbeiten</NavLink>
     </TemplateColumn>
   </Columns>
-</DataGrid>
+</DataGrid> *@
 
 <PersonenEdit />
 

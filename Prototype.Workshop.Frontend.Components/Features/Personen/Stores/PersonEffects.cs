@@ -1,5 +1,5 @@
 using Fluxor;
-using Prototype.Workshop.Backend.Services.Interfaces;
+using Prototype.Workshop.Frontend.Components.Services;
 using System;
 using System.Collections.Generic;
 using System.Text;

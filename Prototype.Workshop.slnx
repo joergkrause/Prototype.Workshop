@@ -11,6 +11,9 @@
     <Project Path="Prototype.Workshop.Backend.DomainModels/Prototype.Workshop.Backend.DomainModels.csproj">
       <BuildType Solution="Local|*" Project="Debug" />
     </Project>
+    <Project Path="Prototype.Workshop.Backend.GrpcApi/Prototype.Workshop.Backend.GrpcApi.csproj" Id="24a07cc7-0d24-4398-b5bd-39a5274255a3">
+      <BuildType Solution="Local|*" Project="Debug" />
+    </Project>
     <Project Path="Prototype.Workshop.Backend.Services/Prototype.Workshop.Backend.Services.csproj">
       <BuildType Solution="Local|*" Project="Debug" />
     </Project>
