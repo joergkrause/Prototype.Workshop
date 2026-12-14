@@ -23,6 +23,26 @@
               "application/json": { }
             }
           },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
           "200": {
             "description": "OK",
             "content": {
@@ -48,7 +68,12 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "Basic": [ ]
+          }
+        ]
       }
     },
     "/api/Personen": {
@@ -62,6 +87,26 @@
             "description": "Not Implemented",
             "content": {
               "application/json": { }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
             }
           },
           "200": {
@@ -87,7 +132,12 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "Basic": [ ]
+          }
+        ]
       },
       "post": {
         "tags": [
@@ -116,6 +166,26 @@
               "application/json": { }
             }
           },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
           "201": {
             "description": "Created",
             "content": {
@@ -136,7 +206,12 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "Basic": [ ]
+          }
+        ]
       }
     },
     "/api/Personen/{id}": {
@@ -167,6 +242,26 @@
               "application/json": { }
             }
           },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
           "200": {
             "description": "OK",
             "content": {
@@ -193,7 +288,12 @@
               "application/json": { }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "Basic": [ ]
+          }
+        ]
       }
     },
     "/api/Personen/querybuilder": {
@@ -223,8 +323,33 @@
             "content": {
               "application/json": { }
             }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
           }
-        }
+        },
+        "security": [
+          {
+            "Basic": [ ]
+          }
+        ]
       }
     },
     "/api/Personen/search": {
@@ -247,6 +372,26 @@
             "description": "Not Implemented",
             "content": {
               "application/json": { }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
             }
           },
           "200": {
@@ -278,7 +423,12 @@
               "application/json": { }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "Basic": [ ]
+          }
+        ]
       }
     },
     "/api/Personen/{personId}": {
@@ -323,6 +473,26 @@
               "application/json": { }
             }
           },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
           "202": {
             "description": "Accepted",
             "content": {
@@ -343,7 +513,12 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "Basic": [ ]
+          }
+        ]
       },
       "delete": {
         "tags": [
@@ -371,6 +546,26 @@
               "application/json": { }
             }
           },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
           "204": {
             "description": "No Content",
             "content": {
@@ -391,7 +586,12 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "Basic": [ ]
+          }
+        ]
       }
     }
   },
@@ -529,6 +729,13 @@
             }
           }
         }
+      }
+    },
+    "securitySchemes": {
+      "Basic": {
+        "type": "http",
+        "description": "ApiClient Name und ApiClient Geheimnis eingeben",
+        "scheme": "basic"
       }
     }
   },

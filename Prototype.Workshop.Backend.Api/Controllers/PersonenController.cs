@@ -1,12 +1,8 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Prototype.Workshop.Backend.DomainModels;
+using Prototype.Workshop.Backend.Api.Security;
 using Prototype.Workshop.Backend.Services.Interfaces;
 using Prototype.Workshop.Backend.TransferModels.Person;
-using Prototype.Workshop.BusinessLogic;
-using Prototype.Workshop.Frontend.ViewModels.Person;
-using System.Formats.Asn1;
-using System.Net;
 
 namespace Prototype.Workshop.Backend.Api.Controllers;
 
@@ -48,13 +44,15 @@ namespace Prototype.Workshop.Backend.Api.Controllers;
 //  }
 //}
 
-
+[Authorize(AuthenticationSchemes = BasicSchemaDefaults.Schema, Policy = BasicSchemaDefaults.PersonenAccess)]
 [Route("api/[controller]")]
 [ApiController]
 [Produces("application/json")]
 [Consumes("application/json")]
 [ProducesErrorResponseType(typeof(void))]
 [ProducesResponseType(StatusCodes.Status501NotImplemented)]
+[ProducesResponseType(StatusCodes.Status401Unauthorized, Type = typeof(string))]
+[ProducesResponseType(StatusCodes.Status403Forbidden, Type = typeof(string))]
 public class PersonenController(IPersonenService personenService) : ControllerBase
 {
 
@@ -90,7 +88,7 @@ public class PersonenController(IPersonenService personenService) : ControllerBa
     }
   }
 
-  [HttpGet("{id}", Name = "ById")]
+  [HttpGet("{id:int}", Name = "ById")]
   [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(PersonEditDto))]
   [ProducesResponseType(StatusCodes.Status400BadRequest, Type = typeof(string))]
   [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(void))]
@@ -150,6 +148,7 @@ public class PersonenController(IPersonenService personenService) : ControllerBa
   }
 
 
+  [Authorize(Policy = BasicSchemaDefaults.PersonenAdminAccess)]
   [HttpPost(Name = "Create")]
   [ProducesResponseType(StatusCodes.Status201Created, Type = typeof(PersonDataDto))]
   [ProducesResponseType(StatusCodes.Status400BadRequest, Type = typeof(string))]
@@ -167,7 +166,8 @@ public class PersonenController(IPersonenService personenService) : ControllerBa
     }
   }
 
-  [HttpPut("{personId}")]
+  [Authorize(Policy = BasicSchemaDefaults.PersonenAdminAccess)]
+  [HttpPut("{personId:int}", Name = "Update")]
   [ProducesResponseType(StatusCodes.Status202Accepted, Type = typeof(PersonDataDto))]
   [ProducesResponseType(StatusCodes.Status400BadRequest, Type = typeof(string))]
   public async Task<IActionResult> Update([FromRoute] int personId, [FromBody] PersonEditDto person)
@@ -184,10 +184,11 @@ public class PersonenController(IPersonenService personenService) : ControllerBa
     }
   }
 
-  [HttpDelete("{personId}")]
+  [Authorize(Policy = BasicSchemaDefaults.PersonenAdminAccess)]
+  [HttpDelete("{personId:int}", Name = "Delete")]
   [ProducesResponseType(StatusCodes.Status204NoContent, Type = typeof(PersonDataDto))]
   [ProducesResponseType(StatusCodes.Status400BadRequest, Type = typeof(string))]
-  public async Task<IActionResult> Update([FromRoute] int personId)
+  public async Task<IActionResult> Delete([FromRoute] int personId)
   {
     try
     {

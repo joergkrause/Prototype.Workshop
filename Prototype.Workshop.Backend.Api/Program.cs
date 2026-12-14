@@ -2,13 +2,15 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddDatabase(builder);
+builder.Services.AddServiceAuthentication();
 builder.Services.AddBusinessServices();
 builder.Services.AddControllers(options =>
 {
   options.ReturnHttpNotAcceptable = true;
 });
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
+builder.Services.AddOpenApiConfiguration();
+
 
 var app = builder.Build();
 
@@ -24,8 +26,11 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
-app.MapControllers();
+// ?
+
+app.MapControllers(); //.RequireAuthorization();
 
 app.Run();
