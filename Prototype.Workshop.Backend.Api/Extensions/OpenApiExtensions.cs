@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.OpenApi;
 using Prototype.Workshop.Backend.Api.Security;
 
@@ -22,7 +23,26 @@ public static class OpenApiExtensions
             Scheme = BasicSchemaDefaults.Schema.ToLowerInvariant(),
             Description = "ApiClient Name und ApiClient Geheimnis eingeben"
           };
-
+        document.Components.SecuritySchemes[JwtBearerDefaults.AuthenticationScheme] =
+          new OpenApiSecurityScheme
+          {
+            Type = SecuritySchemeType.OAuth2,
+            Flows = new OpenApiOAuthFlows
+            {
+              AuthorizationCode = new OpenApiOAuthFlow
+              {
+                AuthorizationUrl = new Uri("http://localhost:8080/realms/master/protocol/openid-connect/auth"),
+                TokenUrl = new Uri("http://localhost:8080/realms/master/protocol/openid-connect/token"),
+                Scopes = new Dictionary<string, string>
+                {
+                  ["openid"] = "Open Id",
+                  ["profile"] = "Profile",
+                  ["email"] = "Email",
+                  ["workshop-api"] = "Workshop API"
+                }
+              }
+            },
+          };
 
         return Task.CompletedTask;
       });

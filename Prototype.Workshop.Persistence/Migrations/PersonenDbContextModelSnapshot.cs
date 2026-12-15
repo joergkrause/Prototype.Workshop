@@ -35,6 +35,20 @@ namespace Prototype.Workshop.Persistence.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
+                    b.Property<DateTime>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasColumnName("CreatedAt")
+                        .HasDefaultValueSql("getutcdate()");
+
+                    b.Property<string>("CreatedBy")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)")
+                        .HasDefaultValue("System")
+                        .HasColumnName("CreatedBy");
+
                     b.Property<DateTime>("EintrittsDatum")
                         .HasColumnType("datetime2");
 
@@ -58,6 +72,19 @@ namespace Prototype.Workshop.Persistence.Migrations
                     b.Property<string>("PersonalNummer")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasColumnName("UpdatedAt")
+                        .HasDefaultValueSql("getutcdate()");
+
+                    b.Property<string>("UpdatedBy")
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)")
+                        .HasDefaultValue("System")
+                        .HasColumnName("UpdatedBy");
 
                     b.Property<string>("Vorname")
                         .HasMaxLength(100)

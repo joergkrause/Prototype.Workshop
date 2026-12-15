@@ -729,6 +729,21 @@
         "type": "http",
         "description": "ApiClient Name und ApiClient Geheimnis eingeben",
         "scheme": "basic"
+      },
+      "Bearer": {
+        "type": "oauth2",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "http://localhost:8080/realms/master/protocol/openid-connect/auth",
+            "tokenUrl": "http://localhost:8080/realms/master/protocol/openid-connect/token",
+            "scopes": {
+              "openid": "Open Id",
+              "profile": "Profile",
+              "email": "Email",
+              "workshop-api": "Workshop API"
+            }
+          }
+        }
       }
     }
   },

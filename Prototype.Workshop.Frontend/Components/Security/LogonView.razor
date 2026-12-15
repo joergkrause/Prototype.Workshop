@@ -1,0 +1,21 @@
+﻿@using Microsoft.AspNetCore.Components.Authorization
+<AuthorizeView>
+  <Authorized>
+    <span>
+      <i class="bi bi-person-circle me-1"></i> Hallo @context.User.Identity?.Name
+    </span>
+    <form method="post" action="/logout">
+      <AntiforgeryToken />
+      <button type="submit" class="btn btn-xs btn-primary" >Abmelden</button>
+    </form>
+  </Authorized>
+  <NotAuthorized>
+    <span>
+      <i class="bi bi-person-circle me-1"></i> <a href="/login">Anmelden</a>
+    </span>
+  </NotAuthorized>
+</AuthorizeView>
+
+@code {
+
+}

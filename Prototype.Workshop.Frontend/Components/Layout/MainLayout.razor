@@ -1,3 +1,4 @@
+@using Prototype.Workshop.Frontend.Components.Security
 @inherits LayoutComponentBase
 
 <div class="d-flex flex-column min-vh-100">
@@ -12,8 +13,7 @@
         Vorsorgedatenbank
       </div>
       <div class="lbeg-header-user">
-            <i class="bi bi-person-circle me-1"></i>
-            <span>No Name</span>
+         <LogonView></LogonView>
       </div>
     </div>
     <div class="lbeg-header-accent-line"></div>

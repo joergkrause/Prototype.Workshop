@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Prototype.Workshop.Backend.Api.Security;
 using Prototype.Workshop.Backend.Services.Interfaces;
@@ -44,7 +45,7 @@ namespace Prototype.Workshop.Backend.Api.Controllers;
 //  }
 //}
 
-[Authorize(AuthenticationSchemes = BasicSchemaDefaults.Schema, Policy = BasicSchemaDefaults.PersonenAccess)]
+[Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme, Policy = BasicSchemaDefaults.PersonenAccess)]
 [Route("api/[controller]")]
 [ApiController]
 [Produces("application/json")]
@@ -61,7 +62,6 @@ public class PersonenController(IPersonenService personenService) : ControllerBa
   [ProducesResponseType(StatusCodes.Status400BadRequest, Type = typeof(string))]
   public async Task<IActionResult> CountPersonen()
   {
-
     try
     {
       var result = await personenService.CountPersonen();

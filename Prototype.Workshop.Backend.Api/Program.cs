@@ -1,8 +1,17 @@
+using Prototype.Workshop.Backend.Api.Security;
+using Prototype.Workshop.Persistence.Security;
+using Prototype.Workshop.Persistence.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddDatabase(builder);
 builder.Services.AddServiceAuthentication();
+
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<ICurrentUser, HttpCurrentUser>();
+builder.Services.AddSingleton<IDateTimeService, DateTimeService>();
+
 builder.Services.AddBusinessServices();
 builder.Services.AddControllers(options =>
 {

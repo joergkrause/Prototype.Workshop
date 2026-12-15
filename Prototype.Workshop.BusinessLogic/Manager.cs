@@ -2,6 +2,7 @@
 using Microsoft.EntityFrameworkCore.Internal;
 using Microsoft.Extensions.DependencyInjection;
 using Prototype.Workshop.Persistence;
+using Prototype.Workshop.Persistence.Security;
 using System.ComponentModel.Design;
 
 namespace Prototype.Workshop.BusinessLogic;
@@ -19,4 +20,5 @@ namespace Prototype.Workshop.BusinessLogic;
 public abstract class Manager(IServiceProvider serviceContainer)
 {
   protected PersonenDbContext Context => serviceContainer.GetRequiredService<PersonenDbContext>();
+  protected ICurrentUser CurrentUser => serviceContainer.GetRequiredService<ICurrentUser>();
 }

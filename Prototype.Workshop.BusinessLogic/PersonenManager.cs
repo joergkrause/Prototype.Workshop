@@ -22,7 +22,11 @@ public class PersonenManager(IServiceProvider services) : Manager(services), IPe
     using var context = Context;
 
     var count = context.Personen.Count();
-    if (count > 100000) throw new InvalidOperationException("Max 100000 Datensätze möglich. Paging nutzen!");
+
+    if (!CurrentUser.Roles.Contains("Admin", StringComparer.OrdinalIgnoreCase) == false)
+    {
+      if (count > 100000) throw new InvalidOperationException("Max 100000 Datensätze möglich. Paging nutzen!");
+    }
 
     var models = await context.Personen.ToListAsync(token);
     return models;
