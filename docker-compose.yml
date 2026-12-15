@@ -1,0 +1,44 @@
+services:
+  prototype.workshop.frontend:
+    image: ${DOCKER_REGISTRY-}prototypeworkshopfrontend
+    build:
+      context: .
+      dockerfile: Prototype.Workshop.Frontend/Dockerfile
+    depends_on:
+      - prototype.workshop.backend.api
+      - keycloak 
+
+  prototype.workshop.backend.api:
+    image: ${DOCKER_REGISTRY-}prototypeworkshopbackendapi
+    build:
+      context: .
+      dockerfile: Prototype.Workshop.Backend.Api/Dockerfile
+    depends_on:
+      - sqlserver
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.3.3
+    command: start-dev --import-realm
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./keycloak/realm-workshop.json:/opt/keycloak/data/import/realm-workshop.json:ro
+
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: workshop-sqlserver
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: "Developer"
+      MSSQL_SA_PASSWORD: "${MSSQL_SA_PASSWORD}"
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlserver-data:/var/opt/mssql
+    restart: unless-stopped
+
+volumes:
+  sqlserver-data:    

@@ -37,4 +37,8 @@
     </Project>
     <Project Path="Prototype.Workshop.Frontend/Prototype.Workshop.Frontend.csproj" />
   </Folder>
+  <Project Path="docker-compose.dcproj">
+    <BuildType Solution="Local|*" Project="Release" />
+    <Build />
+  </Project>
 </Solution>

@@ -61,6 +61,7 @@ public class PersonenController(IPersonenService personenService) : ControllerBa
   [ProducesResponseType(StatusCodes.Status400BadRequest, Type = typeof(string))]
   public async Task<IActionResult> CountPersonen()
   {
+
     try
     {
       var result = await personenService.CountPersonen();
