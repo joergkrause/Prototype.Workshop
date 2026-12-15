@@ -1,5 +1,4 @@
 using Fluxor;
-using Microsoft.AspNetCore.Authentication;
 using Prototype.Workshop.Client;
 using Prototype.Workshop.Frontend.Components;
 using Prototype.Workshop.Frontend.Components.Services;
@@ -10,9 +9,11 @@ var builder = WebApplication.CreateBuilder(args);
 #if Local
 builder.Services.AddBasicApiServices();
 #else
+builder.Services.AddFrontendAuthentication(builder.Configuration);
 builder.Services.AddApiServices();
 #endif
-builder.Services.AddSingleton<IPersonenService, PersonenService>();
+// Scoped: API clients carry the token of the current user (one scope per circuit).
+builder.Services.AddScoped<IPersonenService, PersonenService>();
 builder.Services.AddAutoMapper(options =>
 {
   options.CreateMap<PersonEditDto, PersonEditViewModel>().ReverseMap();
@@ -44,16 +45,17 @@ if (!app.Environment.IsDevelopment())
 app.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages: true);
 app.UseHttpsRedirection();
 
+#if !Local
+app.UseAuthentication();
+app.UseAuthorization();
+#endif
 app.UseAntiforgery();
 
 app.MapStaticAssets();
 
-app.MapGet("/login", (HttpContext context, string? returnUrl) =>
-{
-  var redirect = !string.IsNullOrEmpty(returnUrl) && Uri.IsWellFormedUriString(returnUrl, UriKind.Relative) ? returnUrl : "/";
-  return Results.Challenge(new AuthenticationProperties() { RedirectUri = redirect }, ["OpenIdConnect"]);
-});
-
+#if !Local
+app.MapAuthenticationEndpoints();
+#endif
 
 app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();

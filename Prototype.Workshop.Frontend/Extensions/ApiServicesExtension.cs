@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Authentication;
+using Microsoft.Extensions.Options;
 using Prototype.Workshop.Client;
 using Prototype.Workshop.Frontend.Components.Security;
 using System.Reflection.Metadata.Ecma335;
@@ -9,93 +10,49 @@ namespace Microsoft.Extensions.DependencyInjection;
 public static class ApiServicesExtension
 {
 
+  private const string BackendTransportClient = "BackendTransport";
+
+  /// <summary>
+  /// Backend API clients that forward the logged-in user's access token.
+  /// Clients are scoped (one per Blazor circuit / request) so the token handler
+  /// resolves the current user from the circuit's <c>AuthenticationStateProvider</c>.
+  /// Requires <c>AddFrontendAuthentication</c>.
+  /// </summary>
   public static IServiceCollection AddApiServices(this IServiceCollection services)
   {
-    services.AddTransient<OidcAccessTokenHandler>();
+    // Pooled primary handler only; the token handler is added per scope in CreateUserApiClient.
+    services.AddHttpClient(BackendTransportClient);
 
-    services
-      .AddAuthentication(options =>
-      {
-        options.DefaultScheme = "Cookies";
-        options.DefaultChallengeScheme = "OpenIdConnect";
-      })
-      .AddCookie("Cookies", options =>
-      {
-        options.Cookie.Name = "WorkshopFrontend";
-        options.Cookie.HttpOnly = true;
-        options.Cookie.SameSite = SameSiteMode.Strict;
-        options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
-        options.SlidingExpiration = true;
-      })
-      .AddOpenIdConnect("OpenIdConnect", options =>
-      {
-        options.Authority = "http://localhost:8080/realms/master";
-
-        options.ClientId = "workshop-frontend";
-        options.ClientSecret = "workshop-frontend-secret";
-#if DEBUG
-        options.RequireHttpsMetadata = false;
-#endif
-        options.ResponseType = "code";
-        options.UsePkce = true;
-        options.SaveTokens = true;
-        options.GetClaimsFromUserInfoEndpoint = true;
-
-        options.Scope.Clear();
-        options.Scope.Add("openid");
-        options.Scope.Add("profile");
-        options.Scope.Add("email");
-        options.Scope.Add("workshop-api");
-
-        options.ClaimActions.MapUniqueJsonKey("preferred_username", "preferred_username");
-        options.ClaimActions.MapUniqueJsonKey("email", "email");
-        options.ClaimActions.MapUniqueJsonKey("given_name", "given_name");
-        options.ClaimActions.MapUniqueJsonKey("family_name", "family_name");
-
-        options.TokenValidationParameters.NameClaimType = "preferred_username";
-      })
-      ;
-
-    services.AddHttpClient("BackendApi").AddHttpMessageHandler<OidcAccessTokenHandler>();
-    services.AddHttpClient("BackendAdminApi").AddHttpMessageHandler<OidcAccessTokenHandler>();
-
-    services.AddKeyedSingleton<IApiClient>("BackendApi", (services, key) =>
-    {
-      var configuration = services.GetRequiredService<IConfiguration>();
-      var baseUrl = configuration["BackendApi:BaseUrl"] ?? throw new InvalidOperationException("BACKEND API must be configured");
-
-#if !DEBUG
-  if(!Uri.TryCreate(baseUrl, UriKind.Absolute, out var uri) ||
-      uri.Scheme != Uri.UriSchemeHttps) 
-  {
-    throw new InvalidOperationException("BACKEND API must use https");
-  }
-#endif
-
-      var httpClient = services.GetRequiredService<IHttpClientFactory>().CreateClient("BackendApi");
-
-      return new ApiClient(httpClient) { BaseUrl = baseUrl };
-    });
-
-    services.AddKeyedSingleton<IApiClient>("BackendAdminApi", (services, key) =>
-    {
-      var configuration = services.GetRequiredService<IConfiguration>();
-      var baseUrl = configuration["BackendApi:BaseUrl"] ?? throw new InvalidOperationException("BACKEND API must be configured");
-
-#if !DEBUG
-  if(!Uri.TryCreate(baseUrl, UriKind.Absolute, out var uri) ||
-      uri.Scheme != Uri.UriSchemeHttps) 
-  {
-    throw new InvalidOperationException("BACKEND API must use https");
-  }
-#endif
-
-      var httpClient = services.GetRequiredService<IHttpClientFactory>().CreateClient("BackendAdminApi");
-
-      return new ApiClient(httpClient) { BaseUrl = baseUrl };
-    });
+    services.AddKeyedScoped<IApiClient>("BackendApi", (services, key) => CreateUserApiClient(services));
+    services.AddKeyedScoped<IApiClient>("BackendAdminApi", (services, key) => CreateUserApiClient(services));
 
     return services;
+  }
+
+  private static ApiClient CreateUserApiClient(IServiceProvider services)
+  {
+    var configuration = services.GetRequiredService<IConfiguration>();
+    var baseUrl = configuration["BackendApi:BaseUrl"] ?? throw new InvalidOperationException("BACKEND API must be configured");
+
+#if !DEBUG
+    if (!Uri.TryCreate(baseUrl, UriKind.Absolute, out var uri) ||
+        uri.Scheme != Uri.UriSchemeHttps)
+    {
+      throw new InvalidOperationException("BACKEND API must use https");
+    }
+#endif
+
+    // Handlers registered via AddHttpMessageHandler run in their own DI scope and cannot see the
+    // circuit's user, so the token handler is created from the current scope instead.
+    var tokenHandler = ActivatorUtilities.CreateInstance<OidcAccessTokenHandler>(services);
+    tokenHandler.InnerHandler = services
+      .GetRequiredService<IHttpMessageHandlerFactory>()
+      .CreateHandler(BackendTransportClient);
+
+    // The inner handler is owned by the factory and must not be disposed with the client.
+    var httpClient = new HttpClient(tokenHandler, disposeHandler: false);
+
+    return new ApiClient(httpClient) { BaseUrl = baseUrl };
   }
 
   public static IServiceCollection AddBasicApiServices(this IServiceCollection services)

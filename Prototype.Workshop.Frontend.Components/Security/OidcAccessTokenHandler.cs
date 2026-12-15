@@ -1,19 +1,19 @@
-using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Authentication;
+using System.Net.Http.Headers;
 
 namespace Prototype.Workshop.Frontend.Components.Security;
 
-public sealed class OidcAccessTokenHandler(IHttpContextAccessor httpContextAccessor) : DelegatingHandler
+/// <summary>
+/// Attaches the current user's access token to outgoing backend requests.
+/// Token storage and refresh are delegated to <see cref="IUserAccessTokenProvider"/>,
+/// so this handler works both during prerendering and inside interactive Blazor circuits.
+/// </summary>
+public sealed class OidcAccessTokenHandler(IUserAccessTokenProvider tokenProvider) : DelegatingHandler
 {
   protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
   {
-    var httpContext = httpContextAccessor.HttpContext ?? throw new InvalidOperationException("No http context");
+    var accessToken = await tokenProvider.GetAccessTokenAsync(cancellationToken);
+    request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", accessToken);
 
-    var accessToken = await httpContext.GetTokenAsync("access_token");
-    if (!string.IsNullOrEmpty(accessToken))
-    {
-      request.Headers.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", accessToken);
-    }
     return await base.SendAsync(request, cancellationToken);
   }
 }

@@ -6,7 +6,10 @@ services:
       dockerfile: Prototype.Workshop.Frontend/Dockerfile
     depends_on:
       - prototype.workshop.backend.api
-      - keycloak 
+      - keycloak
+      - redis
+    environment:
+      - ConnectionStrings__Redis=redis:6379
 
   prototype.workshop.backend.api:
     image: ${DOCKER_REGISTRY-}prototypeworkshopbackendapi
@@ -38,6 +41,15 @@ services:
       - "1433:1433"
     volumes:
       - sqlserver-data:/var/opt/mssql
+    restart: unless-stopped
+
+  redis:
+    image: redis:7.4-alpine
+    container_name: workshop-redis
+    # Token cache only: no persistence, entries are encrypted by the frontend.
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    ports:
+      - "127.0.0.1:6379:6379"
     restart: unless-stopped
 
 volumes:

@@ -1,0 +1,9 @@
+﻿@using Microsoft.AspNetCore.Components.Authorization
+<AuthorizeView>
+  <Authorized>
+    <form method="post" action="/logout">
+      <AntiforgeryToken />
+      <button type="submit" class="btn btn-xs btn-danger">Abmelden</button>
+    </form>
+  </Authorized>
+</AuthorizeView>
