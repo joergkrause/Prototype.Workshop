@@ -25,4 +25,13 @@ public abstract class PersonViewModel
   [StringLength(20)]
   public virtual string Abteilung { get; set; } = default!;
 
+  public DateTime Geburtsdatum { get; set; }
+
+  public virtual int Alter => Geburtsdatum == DateTime.MinValue ? 0 : DateTime.Now.Year - Geburtsdatum.Year;
+
+  public virtual bool HatIndenNaechsten7TagenGeburtstag()
+  {
+    return Geburtsdatum != DateTime.MinValue && (Geburtsdatum.Month == DateTime.Now.Month && Geburtsdatum.Day >= DateTime.Now.Day && Geburtsdatum.Day <= DateTime.Now.AddDays(7).Day);
+  }
+
 }

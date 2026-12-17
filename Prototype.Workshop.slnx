@@ -37,6 +37,11 @@
     </Project>
     <Project Path="Prototype.Workshop.Frontend/Prototype.Workshop.Frontend.csproj" />
   </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="../tests/Prototype.Workshop.Tests.UnitTests/Prototype.Workshop.Tests.UnitTests.csproj" Id="59b3859e-7847-4d86-bae2-1d2617928b3f">
+      <BuildType Solution="Local|*" Project="Debug" />
+    </Project>
+  </Folder>
   <Project Path="docker-compose.dcproj">
     <BuildType Solution="Local|*" Project="Release" />
     <Build />

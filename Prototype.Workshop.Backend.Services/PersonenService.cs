@@ -30,18 +30,20 @@ public class PersonenService(IServiceProvider services) : ServicesBase(services)
 
   public async Task<PersonDataDto> CreatePerson(PersonNewDto personDto)
   {
+    ArgumentNullException.ThrowIfNull(personDto, nameof(personDto));
+
     var personModel = Mapper.Map<Person>(personDto);
-    var (success, id) = await PersonenManager.AddPerson(personModel);
+    var (success, id) = await PersonenManager.AddPerson(personModel); // Mock
     if (success)
     {
-      var newPerson = await PersonenManager.GetById(id);
+      var newPerson = await PersonenManager.GetById(id); // Mock + Spy
       if (newPerson != null)
       {
         var resultModel = Mapper.Map<PersonDataDto>(newPerson);
-        return resultModel;
+        return resultModel; // Assert
       }
     }
-    throw new InvalidOperationException(); // eigene Exception!
+    throw new InvalidOperationException(); // eigene Exception! // Assert
   }
 
   public Task<bool> DeletePerson(int id)

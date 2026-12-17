@@ -34,3 +34,15 @@ public class Person : EntityBase, ISoftDeletable, IAuditable
 
   public ICollection<Termin> Termine { get; set; } = []; // leer != null
 }
+
+
+//public class Student : Person
+//{
+//  public string MatrikelNummer { get; set; } = default!;
+//}
+
+//public class Rooms
+//{
+//  public string Name { get; set; }
+//  public int Level { get; set; }
+// }

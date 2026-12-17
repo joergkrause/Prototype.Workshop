@@ -24,6 +24,7 @@ public static class BusinessExtensions
     }, typeof(PersonenManager).Assembly);
     services.AddScoped<IPersonenManager, PersonenManager>();
     services.AddScoped<IPersonenService, PersonenService>();
+    services.AddScoped<IPersonenReadOnlyService, PersonenService>();
 
     return services;
   }

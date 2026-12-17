@@ -11,6 +11,10 @@ public sealed class PersonShowAllViewModel : PersonViewModel
   [Hidden]
   public int Id { get; set; }
 
+  public override bool HatIndenNaechsten7TagenGeburtstag()
+  {
+    return Geburtsdatum != DateTime.MinValue && (Geburtsdatum.Month == DateTime.Now.Month && Geburtsdatum.Day >= DateTime.Now.Day && Geburtsdatum.Day <= DateTime.Now.AddDays(14).Day);
+  }
 
 }
 

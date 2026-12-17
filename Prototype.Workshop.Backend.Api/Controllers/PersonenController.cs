@@ -54,7 +54,7 @@ namespace Prototype.Workshop.Backend.Api.Controllers;
 [ProducesResponseType(StatusCodes.Status501NotImplemented)]
 [ProducesResponseType(StatusCodes.Status401Unauthorized, Type = typeof(string))]
 [ProducesResponseType(StatusCodes.Status403Forbidden, Type = typeof(string))]
-public class PersonenController(IPersonenService personenService) : ControllerBase
+public class PersonenController(IPersonenService personenService, IPersonenReadOnlyService personenReadOnlyService) : ControllerBase
 {
 
   [HttpGet("count", Name = "Count")]
@@ -64,7 +64,7 @@ public class PersonenController(IPersonenService personenService) : ControllerBa
   {
     try
     {
-      var result = await personenService.CountPersonen();
+      var result = await personenReadOnlyService.CountPersonen();
       return Ok(result);
     }
     catch(Exception ex)
@@ -80,7 +80,7 @@ public class PersonenController(IPersonenService personenService) : ControllerBa
   {
     try
     {
-      var result = await personenService.GetAllPersonen();
+      var result = await personenReadOnlyService.GetAllPersonen();
       return Ok(result);
     }
     catch (Exception ex)
@@ -97,7 +97,7 @@ public class PersonenController(IPersonenService personenService) : ControllerBa
   {
     try
     {
-      var person = await personenService.GetPersonById(id);
+      var person = await personenReadOnlyService.GetPersonById(id);
       if (person is null)
       {
         return NotFound();
@@ -130,7 +130,7 @@ public class PersonenController(IPersonenService personenService) : ControllerBa
   {
     try
     {
-      var personen = await personenService.GetPersonenbyName(query);
+      var personen = await personenReadOnlyService.GetPersonenbyName(query);
       if (personen is null || personen is IList<PersonDataDto> list && list.Count == 0)
       {
         return NotFound();
