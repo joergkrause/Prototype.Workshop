@@ -4,9 +4,11 @@ using Prototype.Workshop.Backend.DomainModels;
 using Prototype.Workshop.Backend.Services.Interfaces;
 using Prototype.Workshop.Backend.TransferModels.Person;
 using Prototype.Workshop.BusinessLogic;
+using Prototype.Workshop.BusinessLogic.Exceptions;
 using Prototype.Workshop.Frontend.ViewModels.Person;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.Design;
 using System.Text;
 
@@ -32,6 +34,8 @@ public class PersonenService(IServiceProvider services) : ServicesBase(services)
   {
     ArgumentNullException.ThrowIfNull(personDto, nameof(personDto));
 
+    Validator.ValidateObject(personDto, new ValidationContext(personDto), validateAllProperties: true);
+
     var personModel = Mapper.Map<Person>(personDto);
     var (success, id) = await PersonenManager.AddPerson(personModel); // Mock
     if (success)
@@ -43,7 +47,7 @@ public class PersonenService(IServiceProvider services) : ServicesBase(services)
         return resultModel; // Assert
       }
     }
-    throw new InvalidOperationException(); // eigene Exception! // Assert
+    throw new InvalidOperationException("Failed to create person.");
   }
 
   public Task<bool> DeletePerson(int id)
@@ -77,8 +81,13 @@ public class PersonenService(IServiceProvider services) : ServicesBase(services)
     return personenDtos;
   }
 
-  public Task<PersonDataDto> UpdatePerson(PersonEditDto person)
+  public Task<PersonDataDto> UpdatePerson(PersonEditDto personDto)
   {
+    // guard
+    ArgumentNullException.ThrowIfNull(personDto, nameof(personDto));
+    // validation
+    Validator.ValidateObject(personDto, new ValidationContext(personDto), validateAllProperties: true);
+
     throw new NotImplementedException();
   }
 

@@ -23,14 +23,14 @@ public class AuditInterceptor(ICurrentUser currentUser, IDateTimeService dateTim
         switch (entry.State)
         {
           case EntityState.Added:
-            entry.Property<bool>(nameof(IAuditableColumns.CreatedAt)).IsModified = true;
+            entry.Property<DateTime>(nameof(IAuditableColumns.CreatedAt)).IsModified = true;
             entry.CurrentValues[nameof(IAuditableColumns.CreatedAt)] = dateTimeService.UtcNow;
 
             entry.Property<string>(nameof(IAuditableColumns.CreatedBy)).IsModified = true;
             entry.CurrentValues[nameof(IAuditableColumns.CreatedBy)] = currentUser.UserName;
             break;
           case EntityState.Modified:
-            entry.Property<bool>(nameof(IAuditableColumns.UpdatedAt)).IsModified = true;
+            entry.Property<DateTime>(nameof(IAuditableColumns.UpdatedAt)).IsModified = true;
             entry.CurrentValues[nameof(IAuditableColumns.UpdatedAt)] = dateTimeService.UtcNow;
 
             entry.Property<string>(nameof(IAuditableColumns.UpdatedBy)).IsModified = true;

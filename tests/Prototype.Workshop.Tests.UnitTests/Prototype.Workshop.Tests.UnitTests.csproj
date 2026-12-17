@@ -1,0 +1,20 @@
+﻿<Project Sdk="MSTest.Sdk/4.2.3">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <UseVSTest>true</UseVSTest>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="6.0.4" />
+    <PackageReference Include="Moq" Version="4.21.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Prototype.Workshop.Backend.Services\Prototype.Workshop.Backend.Services.csproj" />
+    <ProjectReference Include="..\..\Prototype.Workshop.BusinessLogic\Prototype.Workshop.BusinessLogic.csproj" />
+  </ItemGroup>
+
+</Project>

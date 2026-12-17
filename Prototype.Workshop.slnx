@@ -38,7 +38,16 @@
     <Project Path="Prototype.Workshop.Frontend/Prototype.Workshop.Frontend.csproj" />
   </Folder>
   <Folder Name="/Tests/">
-    <Project Path="../tests/Prototype.Workshop.Tests.UnitTests/Prototype.Workshop.Tests.UnitTests.csproj" Id="59b3859e-7847-4d86-bae2-1d2617928b3f">
+    <Project Path="tests/Prototype.Workshop.Tests.ComponentTests/Prototype.Workshop.Tests.ComponentTests.csproj" Id="65cb40a8-803d-4f5a-aef2-33ac726c7996">
+      <BuildType Solution="Local|*" Project="Debug" />
+    </Project>
+    <Project Path="tests/Prototype.Workshop.Tests.End2End/Prototype.Workshop.Tests.End2End.csproj">
+      <BuildType Solution="Local|*" Project="Debug" />
+    </Project>
+    <Project Path="tests/Prototype.Workshop.Tests.IntegrationTests/Prototype.Workshop.Tests.IntegrationTests.csproj" Id="55c289a3-be23-4b63-945c-bcc44009244a">
+      <BuildType Solution="Local|*" Project="Debug" />
+    </Project>
+    <Project Path="tests/Prototype.Workshop.Tests.UnitTests/Prototype.Workshop.Tests.UnitTests.csproj" Id="59b3859e-7847-4d86-bae2-1d2617928b3f">
       <BuildType Solution="Local|*" Project="Debug" />
     </Project>
   </Folder>

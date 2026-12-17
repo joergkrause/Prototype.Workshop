@@ -1,9 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.DependencyInjection;
 using Prototype.Workshop.Backend.DomainModels;
 using Prototype.Workshop.BusinessLogic.Exceptions;
-using System.ComponentModel.Design;
-using System.Reflection.Metadata.Ecma335;
 
 namespace Prototype.Workshop.BusinessLogic;
 
@@ -12,14 +9,14 @@ public class PersonenManager(IServiceProvider services) : Manager(services), IPe
 
   public async Task<int> Count()
   {
-    using var context = Context;
+    var context = Context;
 
     return await context.Personen.CountAsync();
   }
 
   public async Task<IList<Person>> GetAllPersonen(CancellationToken token = default)
   {
-    using var context = Context;
+    var context = Context;
 
     var count = context.Personen.Count();
 
@@ -38,7 +35,7 @@ public class PersonenManager(IServiceProvider services) : Manager(services), IPe
     ArgumentNullException.ThrowIfNull(person, nameof(person));
 
     // disposable,scoped context
-    using var context = Context;
+    var context = Context;
     context.Personen.Add(person);
 
     // logic, async, error handling
@@ -60,8 +57,11 @@ public class PersonenManager(IServiceProvider services) : Manager(services), IPe
   }
 
   public async Task<Person?> GetById(int id)
-  {
-    using var context = Context;
+  {    
+    ArgumentOutOfRangeException.ThrowIfNegative(id, nameof(id));
+    ArgumentOutOfRangeException.ThrowIfZero(id, nameof(id));
+
+    var context = Context;
     var result = await context.Personen.FindAsync(id);
     return result;
   }
@@ -70,8 +70,11 @@ public class PersonenManager(IServiceProvider services) : Manager(services), IPe
   {
     ArgumentNullException.ThrowIfNull(name, nameof(name));
 
-    using var context = Context;
-    var result = await context.Personen.Where(p => p.Nachname.Contains(name, StringComparison.OrdinalIgnoreCase)).ToListAsync();
+    var context = Context;  // '%' + name + '%'
+    var result = await context.Personen
+      .Where(p => EF.Functions.Collate(p.Nachname, "SQL_Latin1_General_CP1_CI_AS")
+      .Contains(name))
+      .ToListAsync();
     return result;
   }
 }
