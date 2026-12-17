@@ -39,7 +39,7 @@ public sealed class HomepageTests : PageTest
 
     await mapCard.GetByRole(AriaRole.Link, new() { Name = "zur Übersicht" }).ClickAsync();
 
-    await Expect(Page).ToHaveURLAsync("**/map");
+    await Expect(Page).ToHaveURLAsync("/map");
 
     await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = "Karten Demo", Exact = true })).ToBeVisibleAsync();
 
